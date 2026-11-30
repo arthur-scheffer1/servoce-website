@@ -120,7 +120,7 @@ export default function ParaQuem() {
               <li
                 key={p.id}
                 data-perfil
-                className="group flex flex-col rounded-[1.75rem] bg-white/10 p-6 ring-1 ring-white/25 backdrop-blur-sm transition-[translate,background-color] duration-300 hover:-translate-y-1.5 hover:bg-white/15"
+                className="group flex flex-col rounded-[1.75rem] bg-white/[0.13] p-6 ring-1 ring-white/25 transition-[translate,background-color] duration-300 hover:-translate-y-1.5 hover:bg-white/[0.18]"
               >
                 <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-marca-forte transition-transform duration-500 group-hover:rotate-[-6deg] group-hover:scale-105">
                   {icones[p.id]}

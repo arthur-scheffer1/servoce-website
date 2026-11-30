@@ -40,7 +40,8 @@ export default function RolagemSuave() {
       return () => document.removeEventListener("click", onClick);
     }
 
-    const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true });
+    // lerp mais alto = a página acompanha o mouse mais de perto (menos "arrasto" em rolagens rápidas)
+    const lenis = new Lenis({ lerp: 0.15, wheelMultiplier: 1, smoothWheel: true });
     lenisGlobal = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);

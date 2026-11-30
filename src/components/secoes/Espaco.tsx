@@ -243,7 +243,7 @@ export default function Espaco() {
                     className="h-[clamp(300px,58vh,540px)] w-auto max-w-[84vw] object-cover transition-transform duration-700 ease-[var(--ease-suave)] group-hover:scale-[1.03]"
                   />
                 </div>
-                <figcaption className="absolute bottom-4 left-4 rounded-full bg-white/90 px-4 py-1.5 text-sm font-extrabold text-tinta backdrop-blur">
+                <figcaption className="absolute bottom-4 left-4 rounded-full bg-white/95 px-4 py-1.5 text-sm font-extrabold text-tinta">
                   {f.legenda}
                 </figcaption>
               </figure>

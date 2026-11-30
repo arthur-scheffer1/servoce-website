@@ -30,13 +30,15 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+html {
+  background: #ffffff;
+}
+/* O fundo colorido fica numa camada fixa (ver Ambiente.tsx); o body é transparente */
 body {
-  background: var(--bg-pagina);
   color: var(--color-tinta);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
   line-height: 1.65;
-  transition: background-color 0.9s var(--ease-suave);
   overflow-x: clip;
 }
 
@@ -105,7 +107,6 @@ p {
     background-color 0.3s,
     box-shadow 0.35s var(--ease-suave),
     color 0.3s;
-  will-change: transform;
 }
 .btn:active {
   transform: scale(0.97);
@@ -205,18 +206,31 @@ p {
 }
 
 /* Pulso do WhatsApp */
+/* Só transform + opacity: roda na GPU, sem repintar a página */
 @keyframes pulso {
   0%,
-  70%,
-  100% {
-    box-shadow: 0 0 0 0 rgb(37 211 102 / 0.55);
+  70% {
+    transform: scale(1);
+    opacity: 0.55;
   }
-  85% {
-    box-shadow: 0 0 0 16px rgb(37 211 102 / 0);
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
   }
 }
 .pulso {
+  position: relative;
+}
+.pulso::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgb(37 211 102);
+  opacity: 0;
   animation: pulso 4.5s ease-out infinite;
+  pointer-events: none;
 }
 
 /* Asas da borboleta */
@@ -277,8 +291,5 @@ details > summary::-webkit-details-marker {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-  }
-  body {
-    transition: none;
   }
 }

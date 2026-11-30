@@ -13,8 +13,9 @@ export default function Header() {
 
   useEffect(() => {
     const onScroll = () => {
-      setRolou(window.scrollY > 24);
-      if (window.scrollY < window.innerHeight * 0.5) setAtivo("");
+      const y = window.scrollY;
+      setRolou(y > 24);
+      if (y < window.innerHeight * 0.5) setAtivo("");
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -55,9 +56,9 @@ export default function Header() {
         Pular para o conteúdo
       </a>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500 ${
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-500 ${
           rolou || aberto
-            ? "bg-white/85 shadow-[0_8px_30px_-18px_rgb(23_50_74_/_0.35)] backdrop-blur-md"
+            ? "bg-white/[0.97] shadow-[0_8px_30px_-18px_rgb(23_50_74_/_0.35)]"
             : "bg-transparent"
         }`}
       >

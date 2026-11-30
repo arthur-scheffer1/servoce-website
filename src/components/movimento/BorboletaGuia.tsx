@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, useGSAP, MQ } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP, MQ } from "@/lib/gsap";
 import { Borboleta } from "../ilustracoes";
 
 const LARG = 58;
@@ -35,8 +35,12 @@ export default function BorboletaGuia() {
       let ultimoX = 0;
       let voando = false;
 
+      // Lista dos pontos de pouso guardada uma vez (e atualizada quando a página recalcula)
+      let pousos = Array.from(document.querySelectorAll<HTMLElement>("[data-pouso]"));
+      const atualizar = () => (pousos = Array.from(document.querySelectorAll<HTMLElement>("[data-pouso]")));
+      ScrollTrigger.addEventListener("refresh", atualizar);
+
       const quadro = (time: number) => {
-        const pousos = Array.from(document.querySelectorAll<HTMLElement>("[data-pouso]"));
         if (!pousos.length) return;
         const vh = window.innerHeight;
         const linha = vh * 0.45;
@@ -75,8 +79,13 @@ export default function BorboletaGuia() {
         }
       };
 
-      gsap.ticker.add(quadro);
-      return () => gsap.ticker.remove(quadro);
+      // `prioridade`: roda no INÍCIO do quadro, antes das animações escreverem estilos.
+      // Assim as medições (getBoundingClientRect) não forçam um novo cálculo de layout.
+      gsap.ticker.add(quadro, false, true);
+      return () => {
+        gsap.ticker.remove(quadro);
+        ScrollTrigger.removeEventListener("refresh", atualizar);
+      };
     });
   });
 
@@ -84,10 +93,10 @@ export default function BorboletaGuia() {
     <div
       ref={ref}
       aria-hidden
-      className="pointer-events-none fixed left-0 top-0 z-40 hidden opacity-0 lg:block"
+      className="pointer-events-none fixed left-0 top-0 z-40 hidden opacity-0 will-change-transform lg:block"
       style={{ width: LARG, height: ALT, ["--asa-vel" as string]: "1.8s" }}
     >
-      <Borboleta className="h-full w-full text-marca drop-shadow-[0_6px_10px_rgb(46_170_245_/_0.35)]" preenchida />
+      <Borboleta className="h-full w-full text-marca" preenchida />
     </div>
   );
 }
