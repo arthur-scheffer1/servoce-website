@@ -10,6 +10,9 @@
  * ============================================================
  */
 
+import type { StaticImageData } from "next/image";
+import { fotosEquipe } from "./fotos";
+
 export type EspecialidadeId = "tcc" | "neuro" | "psicopedagogia" | "sistemica";
 export type PerfilId = "mim" | "casal" | "filho";
 
@@ -157,6 +160,13 @@ export const sobre = {
   ],
 };
 
+/* ---------------- O ESPAÇO ---------------- */
+export const espaco = {
+  titulo: "Um lugar feito para você se sentir à vontade",
+  intro:
+    "Salas silenciosas e reservadas para adultos e casais, e uma sala pensada para as crianças brincarem enquanto são cuidadas.",
+};
+
 /* ---------------- ESPECIALIDADES ---------------- */
 export const especialidades: {
   id: EspecialidadeId;
@@ -253,7 +263,7 @@ export const equipe = {
       abordagem: "Terapia Cognitivo-Comportamental · Adultos",
       formacao: "[Formação e especializações]",
       frase: "[Uma frase pessoal sobre como ela enxerga o cuidado]",
-      foto: "",
+      foto: null,
     },
     {
       nome: "[Nome da neuropsicóloga]",
@@ -262,7 +272,7 @@ export const equipe = {
       abordagem: "Avaliação neuropsicológica · Todas as idades",
       formacao: "[Formação e especializações]",
       frase: "[Uma frase pessoal sobre como ela enxerga o cuidado]",
-      foto: "",
+      foto: null,
     },
     {
       nome: "[Nome da psicopedagoga]",
@@ -271,18 +281,27 @@ export const equipe = {
       abordagem: "Aprendizagem · Crianças e adolescentes",
       formacao: "[Formação e especializações]",
       frase: "[Uma frase pessoal sobre como ela enxerga o cuidado]",
-      foto: "",
+      foto: null,
     },
     {
-      nome: "[Nome da psicóloga]",
-      crp: "[CRP 00/00000]",
+      nome: "Luana Martins",
+      crp: "CRP 12/08065",
       funcao: "Psicóloga sistêmica",
-      abordagem: "Terapia sistêmica · Casais e adultos",
-      formacao: "[Formação e especializações]",
+      abordagem: "Terapia Relacional Sistêmica · Adultos, idosos e casais",
+      formacao:
+        "Graduada em Psicologia pela Universidade do Vale do Itajaí (2008). Especialista em Terapia Relacional Sistêmica pelo Instituto Familiare, de Florianópolis (2023).",
       frase: "[Uma frase pessoal sobre como ela enxerga o cuidado]",
-      foto: "",
+      foto: fotosEquipe.luanaMartins,
     },
-  ],
+  ] as {
+    nome: string;
+    crp: string;
+    funcao: string;
+    abordagem: string;
+    formacao: string;
+    frase: string;
+    foto: StaticImageData | null;
+  }[],
 };
 
 /* ---------------- COMO FUNCIONA ---------------- */
@@ -369,6 +388,7 @@ export const whatsFlutuante = {
 
 export const menu = [
   { href: "#sobre", rotulo: "Sobre" },
+  { href: "#espaco", rotulo: "O espaço" },
   { href: "#especialidades", rotulo: "Especialidades" },
   { href: "#equipe", rotulo: "Equipe" },
   { href: "#como-funciona", rotulo: "Como funciona" },

@@ -6,6 +6,7 @@ import BorboletaGuia from "@/components/movimento/BorboletaGuia";
 import Hero from "@/components/secoes/Hero";
 import Reconhece from "@/components/secoes/Reconhece";
 import Sobre from "@/components/secoes/Sobre";
+import Espaco from "@/components/secoes/Espaco";
 import Especialidades from "@/components/secoes/Especialidades";
 import ParaQuem from "@/components/secoes/ParaQuem";
 import Equipe from "@/components/secoes/Equipe";
@@ -50,6 +51,7 @@ export default function Home() {
         <Hero />
         <Reconhece />
         <Sobre />
+        <Espaco />
         <Especialidades />
         <ParaQuem />
         <Equipe />

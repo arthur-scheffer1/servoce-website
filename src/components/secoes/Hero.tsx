@@ -5,7 +5,8 @@ import { hero, clinica } from "@/content/clinica";
 import { whatsLink } from "@/lib/whatsapp";
 import { gsap, useGSAP, MQ } from "@/lib/gsap";
 import Magnetico from "../movimento/Magnetico";
-import FotoPlaceholder from "../FotoPlaceholder";
+import Image from "next/image";
+import { fotoHero } from "@/content/fotos";
 import { Ph } from "../Ph";
 import { Flor, Florzinha, Folha, Ramo, IconeWhatsApp, IconeSeta } from "../ilustracoes";
 
@@ -247,7 +248,14 @@ export default function Hero() {
               className="h-full w-full"
               style={{ clipPath: "inset(0% 0% 0% 0% round 999px 999px 32px 32px)" }}
             >
-              <FotoPlaceholder rotulo="o espaço da clínica" className="h-full w-full" />
+              <Image
+                src={fotoHero.src}
+                alt={fotoHero.alt}
+                placeholder="blur"
+                preload
+                sizes="(max-width: 640px) 300px, 400px"
+                className="h-full w-full object-cover object-[60%_50%]"
+              />
             </div>
           </div>
 

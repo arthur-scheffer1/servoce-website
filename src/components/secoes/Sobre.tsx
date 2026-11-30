@@ -4,7 +4,8 @@ import { useRef } from "react";
 import { sobre } from "@/content/clinica";
 import { whatsLink } from "@/lib/whatsapp";
 import { gsap, useGSAP, MQ } from "@/lib/gsap";
-import FotoPlaceholder from "../FotoPlaceholder";
+import Image from "next/image";
+import { fotoSobre } from "@/content/fotos";
 import Desabrochar from "../movimento/Desabrochar";
 import { Flor, Ramo, IconeValor, IconeWhatsApp } from "../ilustracoes";
 
@@ -50,7 +51,13 @@ export default function Sobre() {
       <div className="wrap grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
           <div data-sobre-foto>
-            <FotoPlaceholder rotulo="sala de atendimento" forma="card" className="aspect-[4/5] w-full rounded-[2rem]" />
+            <Image
+              src={fotoSobre.src}
+              alt={fotoSobre.alt}
+              placeholder="blur"
+              sizes="(max-width: 1024px) 90vw, 500px"
+              className="aspect-[4/5] w-full rounded-[2rem] object-cover"
+            />
           </div>
           <Desabrochar className="absolute -bottom-8 -right-4 w-24 text-marca sm:w-28">
             <Ramo className="w-full" />

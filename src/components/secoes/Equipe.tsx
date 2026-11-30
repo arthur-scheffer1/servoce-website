@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { equipe } from "@/content/clinica";
 import { gsap, useGSAP, MQ } from "@/lib/gsap";
 import FotoPlaceholder from "../FotoPlaceholder";
@@ -67,7 +68,17 @@ export default function Equipe() {
               <article className="group flex h-full flex-col rounded-[var(--radius-card)] bg-white p-4 pb-6 shadow-[0_20px_50px_-35px_rgb(23_50_74_/_0.6)] ring-1 ring-ceu transition-transform duration-500 hover:-translate-y-1.5">
                 <div className="overflow-hidden rounded-t-[999px] rounded-b-[1.25rem]">
                   <div className="transition-transform duration-700 ease-[var(--ease-suave)] group-hover:scale-[1.04]">
-                    <FotoPlaceholder rotulo="retrato" className="aspect-[4/5] w-full" />
+                    {p.foto ? (
+                      <Image
+                        src={p.foto}
+                        alt={`Retrato de ${p.nome}`}
+                        placeholder="blur"
+                        sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 280px"
+                        className="aspect-[4/5] w-full object-cover object-[50%_20%]"
+                      />
+                    ) : (
+                      <FotoPlaceholder rotulo="retrato" className="aspect-[4/5] w-full" />
+                    )}
                   </div>
                 </div>
                 <div className="flex flex-1 flex-col px-2 pt-5">
