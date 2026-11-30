@@ -7,7 +7,16 @@ import { gsap, useGSAP, MQ } from "@/lib/gsap";
 import FotoPlaceholder from "../FotoPlaceholder";
 import Desabrochar from "../movimento/Desabrochar";
 import { Ph } from "../Ph";
-import { Flor } from "../ilustracoes";
+import { Flor, IconeWhatsApp } from "../ilustracoes";
+import { whatsLink } from "@/lib/whatsapp";
+
+/** Nomes entre [colchetes] ainda são placeholders */
+const temNome = (nome: string) => !nome.startsWith("[");
+const primeiroNome = (nome: string) => nome.split(" ")[0];
+const mensagemAgendar = (nome: string, funcao: string) =>
+  temNome(nome)
+    ? `Olá! Vim pelo site da Ser Você e gostaria de agendar um atendimento com a ${nome}.`
+    : `Olá! Vim pelo site da Ser Você e gostaria de saber mais sobre o atendimento com a ${funcao.toLowerCase()}.`;
 
 export default function Equipe() {
   const ref = useRef<HTMLElement>(null);
@@ -96,6 +105,15 @@ export default function Equipe() {
                   <blockquote className="mt-auto border-l-2 border-sol pl-3 pt-4 text-[0.95rem] italic text-suave">
                     <Ph>{p.frase}</Ph>
                   </blockquote>
+                  <a
+                    href={whatsLink(mensagemAgendar(p.nome, p.funcao))}
+                    target="_blank"
+                    rel="noopener"
+                    className="btn btn-secundario mt-5 w-full min-h-12 px-4 text-[0.95rem]"
+                  >
+                    <IconeWhatsApp className="h-5 w-5" />
+                    {temNome(p.nome) ? `Agendar com ${primeiroNome(p.nome)}` : "Agendar"}
+                  </a>
                 </div>
               </article>
             </li>

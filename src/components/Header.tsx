@@ -75,7 +75,7 @@ export default function Header() {
 
           <nav aria-label="Principal" className="hidden lg:block">
             <ul className="flex items-center gap-1">
-              {menu.map((m) => {
+              {menu.filter((m) => m.principal).map((m) => {
                 const atual = ativo === m.href.slice(1);
                 return (
                   <li key={m.href}>

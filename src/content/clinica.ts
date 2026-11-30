@@ -136,10 +136,11 @@ export const sobre = {
     "Assim, um adulto em terapia, uma criança em avaliação e um casal em acompanhamento podem encontrar, no mesmo lugar, profissionais que se conhecem e trocam entre si — sempre com sigilo e com o seu consentimento.",
   ],
   fraseManuscrita: "Aqui você pode ser você.",
+  /** Confirmar com a clínica: anos de experiência e número de salas */
   numeros: [
+    { valor: 18, sufixo: "+", rotulo: "anos de experiência em psicologia na equipe" },
     { valor: 4, sufixo: "", rotulo: "especialidades que conversam entre si" },
-    { valor: 3, sufixo: "", rotulo: "perfis de atendimento: você, o casal e seu filho" },
-    { valor: 1, sufixo: "", rotulo: "lugar para cuidar de toda a família" },
+    { valor: 3, sufixo: "", rotulo: "salas, incluindo uma só para crianças" },
   ],
   valores: [
     {
@@ -386,14 +387,18 @@ export const whatsFlutuante = {
   balao: "Posso te ajudar a escolher o atendimento?",
 };
 
+/**
+ * `principal: true` aparece no menu do topo (computador).
+ * O menu do celular e o rodapé mostram todos os itens.
+ */
 export const menu = [
-  { href: "#sobre", rotulo: "Sobre" },
-  { href: "#espaco", rotulo: "O espaço" },
-  { href: "#especialidades", rotulo: "Especialidades" },
-  { href: "#equipe", rotulo: "Equipe" },
-  { href: "#como-funciona", rotulo: "Como funciona" },
-  { href: "#duvidas", rotulo: "Dúvidas" },
-  { href: "#contato", rotulo: "Contato" },
+  { href: "#sobre", rotulo: "Sobre", principal: true },
+  { href: "#espaco", rotulo: "O espaço", principal: true },
+  { href: "#especialidades", rotulo: "Especialidades", principal: true },
+  { href: "#equipe", rotulo: "Equipe", principal: true },
+  { href: "#como-funciona", rotulo: "Como funciona", principal: false },
+  { href: "#duvidas", rotulo: "Dúvidas", principal: false },
+  { href: "#contato", rotulo: "Contato", principal: true },
 ];
 
 export function nomeEspecialidade(id: EspecialidadeId) {

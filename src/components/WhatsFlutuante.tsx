@@ -5,21 +5,52 @@ import { whatsFlutuante } from "@/content/clinica";
 import { whatsLink } from "@/lib/whatsapp";
 import { IconeWhatsApp } from "./ilustracoes";
 
-/** Botão flutuante com pulso suave e um balão que aparece após ~20s ou 50% da rolagem. */
+const CHAVE = "servoce:balao-visto";
+const TEMPO_VISIVEL = 9000;
+
+function jaViu() {
+  try {
+    return sessionStorage.getItem(CHAVE) === "1";
+  } catch {
+    return false;
+  }
+}
+function marcarVisto() {
+  try {
+    sessionStorage.setItem(CHAVE, "1");
+  } catch {}
+}
+
+/**
+ * Botão flutuante com pulso suave e um balão que aparece UMA vez por visita
+ * (após ~20s ou 50% da rolagem), some sozinho em alguns segundos e não volta
+ * depois de fechado, para não ficar cobrindo o conteúdo.
+ */
 export default function WhatsFlutuante() {
   const [balao, setBalao] = useState(false);
   const [dispensado, setDispensado] = useState(false);
 
   useEffect(() => {
     if (dispensado) return;
-    const t = window.setTimeout(() => setBalao(true), 20000);
+    let esconder = 0;
+    const abrir = () => {
+      if (jaViu()) return;
+      marcarVisto();
+      setBalao(true);
+      esconder = window.setTimeout(() => setDispensado(true), TEMPO_VISIVEL);
+    };
+    const t = window.setTimeout(abrir, 20000);
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (max > 0 && window.scrollY / max >= 0.5) setBalao(true);
+      if (max > 0 && window.scrollY / max >= 0.5) {
+        window.removeEventListener("scroll", onScroll);
+        abrir();
+      }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.clearTimeout(t);
+      window.clearTimeout(esconder);
       window.removeEventListener("scroll", onScroll);
     };
   }, [dispensado]);
@@ -29,7 +60,7 @@ export default function WhatsFlutuante() {
   return (
     <div className="fixed bottom-4 right-4 z-50 flex items-end gap-3 sm:bottom-6 sm:right-6">
       <div
-        className={`relative mb-2 max-w-[15rem] origin-bottom-right rounded-2xl rounded-br-sm bg-white p-4 pr-10 text-[0.95rem] font-bold text-tinta shadow-[0_20px_40px_-15px_rgb(23_50_74_/_0.45)] ring-1 ring-ceu transition-all duration-500 ease-[var(--ease-suave)] ${
+        className={`relative mb-2 max-w-[12.5rem] text-[0.9rem] sm:max-w-[15rem] sm:text-[0.95rem] origin-bottom-right rounded-2xl rounded-br-sm bg-white p-4 pr-10 font-bold text-tinta shadow-[0_20px_40px_-15px_rgb(23_50_74_/_0.45)] ring-1 ring-ceu transition-all duration-500 ease-[var(--ease-suave)] ${
           mostrar ? "visible scale-100 opacity-100" : "invisible scale-75 opacity-0"
         }`}
         role="status"
