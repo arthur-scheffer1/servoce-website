@@ -42,8 +42,8 @@ export const clinica = {
   modalidades: "[presencial e online]",
   convenios: "[Informar se atende convênios ou emite recibo para reembolso]",
   responsavelTecnico: {
-    nome: "[Nome da responsável técnica]",
-    crp: "[CRP 00/00000]",
+    nome: "Scharlene Borges",
+    crp: "CRP 12/20407",
   },
 
   /** Endereço do site publicado (para SEO). Trocar quando tiver domínio. */
@@ -258,31 +258,39 @@ export const equipe = {
   intro: "Uma equipe de psicólogas com formações diferentes, que se encontram para pensar cada caso com cuidado.",
   pessoas: [
     {
-      nome: "[Nome da psicóloga]",
-      crp: "[CRP 00/00000]",
-      funcao: "Psicóloga clínica",
-      abordagem: "Terapia Cognitivo-Comportamental · Adultos",
-      formacao: "[Formação e especializações]",
+      nome: "Scharlene Borges",
+      crp: "CRP 12/20407",
+      funcao: "Psicóloga · Responsável técnica",
+      abordagem: "Gestalt-terapia e Neuropsicologia · Crianças, adolescentes e adultos",
+      formacao:
+        "Graduada em Psicologia pela Universidade do Vale do Itajaí (2006). Especialista em Gestalt-terapia e Neuropsicologia.",
       frase: "[Uma frase pessoal sobre como ela enxerga o cuidado]",
-      foto: null,
+      foto: fotosEquipe.psicologaClinica,
+      fotoPosicao: "50% 15%",
     },
     {
-      nome: "[Nome da neuropsicóloga]",
-      crp: "[CRP 00/00000]",
-      funcao: "Neuropsicóloga",
-      abordagem: "Avaliação neuropsicológica · Todas as idades",
-      formacao: "[Formação e especializações]",
-      frase: "[Uma frase pessoal sobre como ela enxerga o cuidado]",
-      foto: null,
+      nome: "Talitha Brener",
+      crp: "CRP 12/25267",
+      funcao: "Psicóloga · Neuropsicologia",
+      abordagem: "TDAH, avaliação neuropsicológica e psicoterapia · Crianças e adolescentes",
+      formacao:
+        "Especialista em TDAH, com formação em Neuropsicologia. Intervenções baseadas na TCC, na Análise do Comportamento Aplicada (ABA) e no Modelo Denver de Intervenção Precoce.",
+      frase:
+        "Um atendimento individualizado, humanizado e baseado em evidências científicas, em parceria com as famílias.",
+      foto: fotosEquipe.neuropsicologa,
+      fotoPosicao: "50% 40%",
     },
     {
+      // NOME AINDA NÃO INFORMADO
       nome: "[Nome da psicopedagoga]",
-      crp: "[CRP ou registro profissional]",
+      crp: "CBO 2394-25",
       funcao: "Psicopedagoga",
-      abordagem: "Aprendizagem · Crianças e adolescentes",
-      formacao: "[Formação e especializações]",
+      abordagem: "TEA, TDAH, dislexia, paralisia cerebral e síndrome de Down · Crianças e adolescentes",
+      formacao:
+        "Bacharel em Psicopedagogia Clínica pela UniCV, com capacitação em ABA e Neurociências. Pós-graduanda em Psicanálise Clínica pela Universidade Metropolitana.",
       frase: "[Uma frase pessoal sobre como ela enxerga o cuidado]",
-      foto: null,
+      foto: fotosEquipe.psicopedagoga,
+      fotoPosicao: "50% 18%",
     },
     {
       nome: "Luana Martins",
@@ -302,6 +310,8 @@ export const equipe = {
     formacao: string;
     frase: string;
     foto: StaticImageData | null;
+    /** Enquadramento da foto no card (CSS object-position) */
+    fotoPosicao?: string;
   }[],
 };
 

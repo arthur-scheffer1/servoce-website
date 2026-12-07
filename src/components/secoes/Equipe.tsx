@@ -67,7 +67,7 @@ export default function Equipe() {
               <path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z" strokeLinejoin="round" />
               <path d="m8.5 12 2.5 2.5 4.5-5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            Todas com registro ativo no Conselho
+            Psicólogas com registro ativo no CRP
           </p>
         </div>
 
@@ -83,7 +83,8 @@ export default function Equipe() {
                         alt={`Retrato de ${p.nome}`}
                         placeholder="blur"
                         sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 280px"
-                        className="aspect-[4/5] w-full object-cover object-[50%_20%]"
+                        className="aspect-[4/5] w-full object-cover"
+                        style={{ objectPosition: p.fotoPosicao ?? "50% 20%" }}
                       />
                     ) : (
                       <FotoPlaceholder rotulo="retrato" className="aspect-[4/5] w-full" />
@@ -109,9 +110,9 @@ export default function Equipe() {
                     href={whatsLink(mensagemAgendar(p.nome, p.funcao))}
                     target="_blank"
                     rel="noopener"
-                    className="btn btn-secundario mt-5 w-full min-h-12 px-4 text-[0.95rem]"
+                    className="btn btn-secundario mt-5 w-full min-h-12 gap-2 whitespace-nowrap px-3 text-[0.9rem]"
                   >
-                    <IconeWhatsApp className="h-5 w-5" />
+                    <IconeWhatsApp className="h-5 w-5 shrink-0" />
                     {temNome(p.nome) ? `Agendar com ${primeiroNome(p.nome)}` : "Agendar"}
                   </a>
                 </div>
