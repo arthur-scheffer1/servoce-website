@@ -71,9 +71,13 @@ export default function Equipe() {
           </p>
         </div>
 
-        <ul data-pessoas className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ul data-pessoas className="mt-12 flex flex-wrap justify-center gap-6">
           {equipe.pessoas.map((p, i) => (
-            <li key={i} data-pessoa>
+            <li
+              key={i}
+              data-pessoa
+              className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
+            >
               <article className="group flex h-full flex-col rounded-[var(--radius-card)] bg-white p-4 pb-6 shadow-[0_20px_50px_-35px_rgb(23_50_74_/_0.6)] ring-1 ring-ceu transition-transform duration-500 hover:-translate-y-1.5">
                 <div className="overflow-hidden rounded-t-[999px] rounded-b-[1.25rem]">
                   <div className="transition-transform duration-700 ease-[var(--ease-suave)] group-hover:scale-[1.04]">

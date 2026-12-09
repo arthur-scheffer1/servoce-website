@@ -30,11 +30,15 @@ export const clinica = {
   instagram: "clinica_servoce",
   instagramUrl: "https://www.instagram.com/clinica_servoce/",
 
-  cidade: "[Cidade – UF]",
-  endereco: "[Rua, número – Bairro]",
-  enderecoComplemento: "[Complemento / sala]",
+  cidade: "Florianópolis – SC",
+  endereco: "Rua Intendente João Nunes Vieira, 718",
+  enderecoComplemento: "1º andar, Sala 08 – Ingleses do Rio Vermelho",
+  /** Endereço usado para o mapa e o botão "Como chegar" */
+  enderecoMapa: "Rua Intendente João Nunes Vieira, 718 - Ingleses do Rio Vermelho, Florianópolis - SC",
   /** Link do Google Maps (botão "Como chegar") */
-  mapaUrl: "",
+  mapaUrl:
+    "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent("Rua Intendente João Nunes Vieira, 718 - Ingleses do Rio Vermelho, Florianópolis - SC"),
   horarios: [
     { dias: "Segunda a sexta", horas: "[08h às 20h]" },
     { dias: "Sábado", horas: "[08h às 12h]" },
@@ -264,7 +268,8 @@ export const equipe = {
       abordagem: "Gestalt-terapia e Neuropsicologia · Crianças, adolescentes e adultos",
       formacao:
         "Graduada em Psicologia pela Universidade do Vale do Itajaí (2006). Especialista em Gestalt-terapia e Neuropsicologia.",
-      frase: "[Uma frase pessoal sobre como ela enxerga o cuidado]",
+      frase:
+        "Psicologia é acolher sem julgar, cuidar com sensibilidade e olhar para cada pessoa com respeito e empatia.",
       foto: fotosEquipe.psicologaClinica,
       fotoPosicao: "50% 15%",
     },
@@ -279,6 +284,18 @@ export const equipe = {
         "Um atendimento individualizado, humanizado e baseado em evidências científicas, em parceria com as famílias.",
       foto: fotosEquipe.neuropsicologa,
       fotoPosicao: "50% 40%",
+    },
+    {
+      nome: "Francieli Zorzi",
+      crp: "CRP 12/26401",
+      funcao: "Psicóloga",
+      abordagem: "Terapia Cognitivo-Comportamental (TCC) · Adolescentes e adultos",
+      formacao:
+        "Formada em Psicologia em 2019, no Rio Grande do Sul. Na TCC, ajuda a desenvolver novos pensamentos, comportamentos e formas mais saudáveis de lidar com as emoções.",
+      frase:
+        "Meu trabalho é conduzido com escuta atenta, técnica e acolhimento, respeitando o tempo e a individualidade de cada paciente.",
+      foto: fotosEquipe.francieliZorzi,
+      fotoPosicao: "56% 20%",
     },
     {
       // NOME AINDA NÃO INFORMADO

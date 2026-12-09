@@ -12,6 +12,7 @@ import salaInfantil1 from "@/assets/fotos/espaco/sala-infantil-1.jpg";
 import salaInfantil2 from "@/assets/fotos/espaco/sala-infantil-2.jpg";
 import salaInfantil3 from "@/assets/fotos/espaco/sala-infantil-3.jpg";
 import luanaMartins from "@/assets/fotos/equipe/luana-martins.jpg";
+import francieliZorzi from "@/assets/fotos/equipe/francieli-zorzi.jpg";
 import psicologaClinica from "@/assets/fotos/equipe/psicologa-clinica.jpg";
 import neuropsicologa from "@/assets/fotos/equipe/neuropsicologa.jpg";
 import psicopedagoga from "@/assets/fotos/equipe/psicopedagoga.jpg";
@@ -60,4 +61,4 @@ export const fotosEspaco: Foto[] = [
 export const fotoHero = fotosEspaco[0];
 export const fotoSobre = fotosEspaco[3];
 
-export const fotosEquipe = { luanaMartins, psicologaClinica, neuropsicologa, psicopedagoga };
+export const fotosEquipe = { luanaMartins, francieliZorzi, psicologaClinica, neuropsicologa, psicopedagoga };

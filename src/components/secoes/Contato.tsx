@@ -8,43 +8,18 @@ import { Ph } from "../Ph";
 import Magnetico from "../movimento/Magnetico";
 import { Flor, Florzinha, IconeInstagram, IconeWhatsApp } from "../ilustracoes";
 
-function MapaPlaceholder() {
+/** Mapa do Google (incorporado, sem chave de API). Carrega só quando chega perto da tela. */
+function Mapa() {
+  const src = `https://www.google.com/maps?q=${encodeURIComponent(clinica.enderecoMapa)}&z=17&output=embed`;
   return (
-    <div
-      role="img"
-      aria-label="Espaço reservado para o mapa com a localização da clínica"
-      className="relative isolate h-full min-h-72 overflow-hidden rounded-[var(--radius-card)] bg-nevoa ring-1 ring-ceu"
-    >
-      <svg
-        aria-hidden
-        viewBox="0 0 400 300"
-        preserveAspectRatio="xMidYMid slice"
-        className="absolute inset-0 h-full w-full"
-      >
-        <g fill="none" stroke="#fff" strokeLinecap="round">
-          <path d="M-20 80 C 100 60, 200 120, 420 90" strokeWidth="14" />
-          <path d="M-20 210 C 120 230, 260 170, 420 220" strokeWidth="10" />
-          <path d="M110 -20 C 130 100, 90 200, 140 320" strokeWidth="12" />
-          <path d="M290 -20 C 270 90, 320 200, 280 320" strokeWidth="8" />
-        </g>
-        <g fill="var(--color-ceu)">
-          <rect x="160" y="110" width="90" height="70" rx="14" />
-          <rect x="20" y="110" width="70" height="80" rx="14" />
-          <rect x="310" y="120" width="80" height="70" rx="14" />
-          <rect x="170" y="240" width="90" height="60" rx="14" />
-        </g>
-        <circle cx="200" cy="140" r="34" fill="rgb(46 170 245 / 0.18)" />
-      </svg>
-      <div data-pino className="absolute left-1/2 top-[46%] w-14 -translate-x-1/2 -translate-y-full">
-        <svg viewBox="0 0 48 64" aria-hidden className="w-full drop-shadow-lg">
-          <path d="M24 62C24 62 4 38 4 23a20 20 0 0 1 40 0c0 15-20 39-20 39Z" fill="var(--color-marca-forte)" />
-          <circle cx="24" cy="23" r="10" fill="#fff" />
-          <circle cx="24" cy="23" r="4" fill="var(--color-sol)" />
-        </svg>
-      </div>
-      <span className="ph absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1 text-xs font-bold">
-        Mapa: inserir Google Maps
-      </span>
+    <div className="relative isolate h-full min-h-80 overflow-hidden rounded-[var(--radius-card)] bg-nevoa ring-1 ring-ceu">
+      <iframe
+        src={src}
+        title={`Mapa: ${clinica.endereco}, ${clinica.enderecoComplemento}, ${clinica.cidade}`}
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+        className="absolute inset-0 h-full w-full border-0"
+      />
     </div>
   );
 }
@@ -56,13 +31,6 @@ export default function Contato() {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MQ.movimento, () => {
-        gsap.from("[data-pino]", {
-          y: -80,
-          autoAlpha: 0,
-          duration: 1.2,
-          ease: "bounce.out",
-          scrollTrigger: { trigger: "[data-pino]", start: "top 85%", once: true },
-        });
         gsap.from("[data-info]", {
           y: 30,
           autoAlpha: 0,
@@ -182,7 +150,7 @@ export default function Contato() {
               </p>
             </li>
           </ul>
-          <MapaPlaceholder />
+          <Mapa />
         </div>
       </div>
     </section>

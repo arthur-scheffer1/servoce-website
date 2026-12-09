@@ -29,7 +29,15 @@ export default function Home() {
         image: `${clinica.siteUrl}/brand/og.jpg`,
         logo: `${clinica.siteUrl}/brand/logo-blue.png`,
         sameAs: [clinica.instagramUrl],
-        // TODO: incluir address, telephone e openingHours quando os dados forem fornecidos
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: `${clinica.endereco}, ${clinica.enderecoComplemento}`,
+          addressLocality: "Florianópolis",
+          addressRegion: "SC",
+          addressCountry: "BR",
+        },
+        hasMap: clinica.mapaUrl,
+        // TODO: incluir telephone e openingHours quando os dados forem fornecidos
       },
       {
         "@type": "FAQPage",
