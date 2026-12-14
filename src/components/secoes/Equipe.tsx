@@ -67,7 +67,7 @@ export default function Equipe() {
               <path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z" strokeLinejoin="round" />
               <path d="m8.5 12 2.5 2.5 4.5-5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            Psicólogas com registro ativo no CRP
+            Nossas Profissionais
           </p>
         </div>
 

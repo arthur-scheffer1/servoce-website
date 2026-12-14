@@ -201,7 +201,13 @@ export function Rodape() {
       </div>
       <div className="border-t border-white/20">
         <div className="wrap flex flex-col gap-2 pb-28 pt-6 text-sm sm:pb-6 text-white/85 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 {clinica.nomeCompleto}</p>
+          <div>
+            <p>© 2026 {clinica.nomeCompleto}</p>
+            <p className="mt-1 max-w-xl">
+              Este site não tem cadastro nem formulários. O contato acontece pelo WhatsApp e o mapa é fornecido pelo
+              Google, cada um com sua própria política de privacidade.
+            </p>
+          </div>
           <p className="flex items-center gap-1.5">
             <Florzinha className="h-4 w-4" cor="#fff" /> CVV 188 · SAMU 192
           </p>

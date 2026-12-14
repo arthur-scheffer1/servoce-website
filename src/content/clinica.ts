@@ -23,8 +23,8 @@ export const clinica = {
   slogan: "Um espaço para ouvir, acolher e florescer.",
 
   /** Número no formato internacional, só dígitos: 55 + DDD + número */
-  whatsapp: "55XXXXXXXXXXX",
-  whatsappExibicao: "[(XX) XXXXX-XXXX]",
+  whatsapp: "5548992118049",
+  whatsappExibicao: "(48) 99211-8049",
   mensagemPadrao: "Olá! Vim pelo site da Ser Você e gostaria de conversar sobre um atendimento.",
 
   instagram: "clinica_servoce",
@@ -40,11 +40,11 @@ export const clinica = {
     "https://www.google.com/maps/search/?api=1&query=" +
     encodeURIComponent("Rua Intendente João Nunes Vieira, 718 - Ingleses do Rio Vermelho, Florianópolis - SC"),
   horarios: [
-    { dias: "Segunda a sexta", horas: "[08h às 20h]" },
-    { dias: "Sábado", horas: "[08h às 12h]" },
+    { dias: "Segunda a sábado", horas: "horários combinados com a profissional" },
   ],
-  modalidades: "[presencial e online]",
-  convenios: "[Informar se atende convênios ou emite recibo para reembolso]",
+  modalidades: "presencial e online",
+  convenios:
+    "Não atendemos diretamente por convênio, mas emitimos recibo para que você solicite o reembolso ao seu plano de saúde.",
   responsavelTecnico: {
     nome: "Scharlene Borges",
     crp: "CRP 12/20407",
@@ -136,7 +136,7 @@ export const seletor = {
 export const sobre = {
   titulo: "Psicologia integrada: diferentes olhares cuidando de você",
   paragrafos: [
-    "Na Ser Você, psicólogas de diferentes especialidades trabalham lado a lado. Quando alguém chega, a equipe conversa entre si para pensar no cuidado como um todo, e não em partes soltas.",
+    "Na Ser Você, profissionais de diferentes especialidades trabalham lado a lado. Quando alguém chega, a equipe conversa entre si para pensar no cuidado como um todo, e não em partes soltas.",
     "Assim, um adulto em terapia, uma criança em avaliação e um casal em acompanhamento podem encontrar, no mesmo lugar, profissionais que se conhecem e trocam entre si — sempre com sigilo e com o seu consentimento.",
   ],
   fraseManuscrita: "Aqui você pode ser você.",
@@ -259,7 +259,7 @@ export const perfis = {
 /* ---------------- EQUIPE ---------------- */
 export const equipe = {
   titulo: "Quem vai cuidar de você",
-  intro: "Uma equipe de psicólogas com formações diferentes, que se encontram para pensar cada caso com cuidado.",
+  intro: "Uma equipe de profissionais com formações diferentes, que se encontram para pensar cada caso com cuidado.",
   pessoas: [
     {
       nome: "Scharlene Borges",
@@ -298,8 +298,7 @@ export const equipe = {
       fotoPosicao: "56% 20%",
     },
     {
-      // NOME AINDA NÃO INFORMADO
-      nome: "[Nome da psicopedagoga]",
+      nome: "Graziela Moreira",
       crp: "CBO 2394-25",
       funcao: "Psicopedagoga",
       abordagem: "TEA, TDAH, dislexia, paralisia cerebral e síndrome de Down · Crianças e adolescentes",
@@ -376,12 +375,12 @@ export const faq = {
     {
       pergunta: "Quanto tempo dura cada sessão?",
       resposta:
-        "As sessões de psicoterapia costumam durar cerca de 50 minutos, com frequência combinada entre você e a profissional. [Confirmar duração e frequência praticadas pela clínica.]",
+        "Cada sessão dura de 50 minutos a 1 hora. Em geral os encontros são semanais, mas a frequência pode ser maior, conforme a necessidade de cada pessoa.",
     },
     {
       pergunta: "O atendimento é presencial ou online?",
       resposta:
-        "[Confirmar: atendemos presencialmente em nosso espaço e também online, por videochamada.] O cuidado e o sigilo são os mesmos nas duas modalidades. Na conversa inicial vocês escolhem o que funciona melhor para você.",
+        "Os dois: atendemos presencialmente em nosso espaço e também online, por videochamada. O cuidado e o sigilo são os mesmos nas duas modalidades. Na conversa inicial vocês escolhem o que funciona melhor para você.",
     },
     {
       pergunta: "Vocês atendem convênio? Dá para pedir reembolso?",
@@ -395,7 +394,7 @@ export const faq = {
     {
       pergunta: "A partir de que idade vocês atendem?",
       resposta:
-        "Atendemos crianças, adolescentes e adultos. A idade mínima depende da especialidade: [informar a idade mínima para psicopedagogia e avaliação neuropsicológica].",
+        "Atendemos crianças, adolescentes, adultos e idosos. Na psicopedagogia e na avaliação neuropsicológica, o atendimento é a partir de 1 ano de idade.",
     },
   ],
 };

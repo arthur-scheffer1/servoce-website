@@ -37,7 +37,8 @@ export default function Home() {
           addressCountry: "BR",
         },
         hasMap: clinica.mapaUrl,
-        // TODO: incluir telephone e openingHours quando os dados forem fornecidos
+        telephone: `+${clinica.whatsapp}`,
+        // TODO: incluir openingHours quando a clínica confirmar os horários
       },
       {
         "@type": "FAQPage",
