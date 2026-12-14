@@ -226,7 +226,8 @@ export function Rodape() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add(MQ.movimento, () => {
+      // Efeito ligado à rolagem só em telas maiores: no celular ele travava a rolagem
+      mm.add(MQ.tablet, () => {
         // O conteúdo sobe de leve enquanto o rodapé entra na tela
         gsap.from("[data-rodape-conteudo]", {
           yPercent: -18,
@@ -234,6 +235,8 @@ export function Rodape() {
           ease: "none",
           scrollTrigger: { trigger: ref.current, start: "top bottom", end: "top 35%", scrub: true },
         });
+      });
+      mm.add(MQ.movimento, () => {
         // Letras do nome gigante nascendo de baixo
         gsap.from("[data-letra]", {
           yPercent: 110,
@@ -241,6 +244,7 @@ export function Rodape() {
           duration: 1.2,
           stagger: 0.06,
           ease: "expo.out",
+          force3D: true,
           scrollTrigger: { trigger: "[data-marca]", start: "top 95%", once: true },
         });
       });
@@ -304,7 +308,7 @@ export function Rodape() {
             <span
               key={i}
               data-letra
-              className="inline-block bg-gradient-to-b from-white to-white/25 bg-clip-text text-transparent"
+              className="inline-block text-white/85 md:bg-gradient-to-b md:from-white md:to-white/25 md:bg-clip-text md:text-transparent"
             >
               {l === " " ? " " : l}
             </span>

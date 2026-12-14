@@ -9,8 +9,8 @@ import Magnetico from "../movimento/Magnetico";
 
 /**
  * Tablet/desktop: seção pinada; os 3 passos acendem conforme a rolagem
- * e um caule cresce ligando-os, terminando numa flor que desabrocha.
- * Celular: lista simples com o caule crescendo junto da rolagem (sem pin).
+ * terminando numa flor que desabrocha.
+ * Celular: lista simples, cada passo entra ao rolar (sem pin).
  * Movimento reduzido: tudo visível, sem animação.
  */
 export default function ComoFunciona() {
@@ -33,7 +33,6 @@ export default function ComoFunciona() {
             anticipatePin: 1,
           },
         });
-        tl.fromTo("[data-caule-h]", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 3 }, 0);
         passos.forEach((p, i) => {
           const t = i * 1.05;
           tl.fromTo(p, { autoAlpha: 0.25, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power2.out" }, t)
@@ -62,15 +61,6 @@ export default function ComoFunciona() {
       });
 
       mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo(
-          "[data-caule-v]",
-          { strokeDashoffset: 1 },
-          {
-            strokeDashoffset: 0,
-            ease: "none",
-            scrollTrigger: { trigger: "[data-passos]", start: "top 70%", end: "bottom 60%", scrub: true },
-          },
-        );
         gsap.utils.toArray<HTMLElement>("[data-passo]").forEach((p) => {
           gsap.from(p, {
             autoAlpha: 0.2,
@@ -105,44 +95,6 @@ export default function ComoFunciona() {
         </div>
 
         <div className="relative mt-14 md:mt-20">
-          {/* caule horizontal (tablet/desktop) */}
-          <svg
-            aria-hidden
-            viewBox="0 0 1000 60"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute left-[16.66%] right-[16.66%] top-[30px] hidden h-[60px] w-[66.66%] -translate-y-1/2 md:block"
-          >
-            <path
-              data-caule-h
-              d="M0 30 C 160 -10, 340 70, 500 30 S 840 -10, 1000 30"
-              fill="none"
-              stroke="var(--color-marca)"
-              strokeWidth="3"
-              strokeLinecap="round"
-              pathLength={1}
-              strokeDasharray="1"
-              vectorEffect="non-scaling-stroke"
-            />
-          </svg>
-          {/* caule vertical (celular) */}
-          <svg
-            aria-hidden
-            viewBox="0 0 20 1000"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute bottom-10 left-[29px] top-6 w-5 md:hidden"
-          >
-            <path
-              data-caule-v
-              d="M10 0 C 0 250, 20 500, 10 1000"
-              fill="none"
-              stroke="var(--color-marca)"
-              strokeWidth="3"
-              strokeLinecap="round"
-              pathLength={1}
-              strokeDasharray="1"
-              vectorEffect="non-scaling-stroke"
-            />
-          </svg>
 
           <ol data-passos className="relative grid gap-10 md:grid-cols-3 md:gap-8">
             {comoFunciona.passos.map((p, i) => (
