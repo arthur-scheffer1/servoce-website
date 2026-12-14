@@ -31,12 +31,12 @@ export default function Especialidades() {
           },
         });
       });
-      // Celular/tablet: o carrossel entra deslizando da direita
+      // Celular/tablet: o carrossel entra subindo
       mm.add(
         "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
         () => {
           gsap.from("[data-cards]", {
-            x: 120,
+            y: 50,
             autoAlpha: 0,
             duration: 1.1,
             ease: "power3.out",
@@ -147,17 +147,13 @@ export default function Especialidades() {
           >
             Quatro especialidades, um cuidado só
           </h2>
-          <p className="mt-4 text-lg text-suave">
-            Cada área tem seu jeito de olhar. Juntas, elas ajudam a entender
-            você, seu casal ou seu filho por inteiro.
-          </p>
         </div>
 
         <p className="mt-6 text-center text-sm font-bold text-suave lg:hidden">
           Arraste para o lado para ver as 4 →
         </p>
         <div data-cards className="mt-4 lg:mt-14">
-          <Carrossel3D rotulo="Especialidades">
+          <Carrossel3D rotulo="Especialidades" estante inicial={1} larguraVw={66} larguraMax={320}>
             {especialidades.map((e, i) => (
               <div
                 key={e.id}
@@ -257,17 +253,6 @@ export default function Especialidades() {
             ))}
           </Carrossel3D>
         </div>
-
-        <p className="mx-auto mt-10 max-w-xl text-center text-suave">
-          Ficou em dúvida entre duas? Tudo bem.{" "}
-          <a
-            href="#reconhece"
-            className="link-linha font-bold text-marca-forte"
-          >
-            Use o seletor “Para quem é o atendimento?”
-          </a>{" "}
-          ou mande uma mensagem que a gente te orienta.
-        </p>
       </div>
     </section>
   );

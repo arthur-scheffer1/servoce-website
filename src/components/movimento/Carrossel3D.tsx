@@ -11,13 +11,21 @@ import { Children, useEffect, useRef, useState } from "react";
 export default function Carrossel3D({
   children,
   rotulo,
-  classeGrade = "lg:grid-cols-2",
+  classeGrade = "lg:grid lg:grid-cols-2",
+  classeItem = "lg:w-auto",
+  estante = false,
+  inicial = 0,
   larguraVw = 76,
   larguraMax = 340,
 }: {
   children: React.ReactNode;
   rotulo: string;
   classeGrade?: string;
+  classeItem?: string;
+  /** cartões juntinhos, com os vizinhos aparecendo dos dois lados, como livros numa estante */
+  estante?: boolean;
+  /** cartão que começa no centro (celular/tablet) */
+  inicial?: number;
   /** largura do cartão no celular: % da tela, com um limite em px */
   larguraVw?: number;
   larguraMax?: number;
@@ -37,7 +45,7 @@ export default function Carrossel3D({
       quadro = 0;
       const cartoes = Array.from(el.querySelectorAll<HTMLElement>("[data-giro]"));
       if (!mq.matches) {
-        cartoes.forEach((c) => (c.style.transform = c.style.opacity = ""));
+        cartoes.forEach((c) => (c.style.transform = c.style.opacity = c.parentElement!.style.zIndex = ""));
         return;
       }
       const centro = el.scrollLeft + el.clientWidth / 2;
@@ -53,6 +61,13 @@ export default function Carrossel3D({
         }
         if (reduzir.matches) return;
         const a = Math.abs(d);
+        if (estante) {
+          const lado = Math.max(-1, Math.min(1, d));
+          c.style.transform = `perspective(900px) translateX(${-d * 22}%) rotateY(${-lado * 46}deg) translateZ(${-a * 40}px) scale(${1 - a * 0.08})`;
+          c.style.opacity = String(1 - Math.min(a, 1) * 0.2);
+          item.style.zIndex = String(100 - Math.round(a * 10));
+          return;
+        }
         c.style.transform = `perspective(1000px) rotateY(${-d * 38}deg) translateZ(${-a * 90}px) scale(${1 - a * 0.06})`;
         c.style.opacity = String(1 - Math.min(a, 1) * 0.35);
       });
@@ -62,6 +77,8 @@ export default function Carrossel3D({
       if (!quadro) quadro = requestAnimationFrame(atualizar);
     };
 
+    const primeiro = el.children[inicial] as HTMLElement | undefined;
+    if (mq.matches && primeiro) el.scrollLeft = primeiro.offsetLeft + primeiro.offsetWidth / 2 - el.clientWidth / 2;
     atualizar();
     el.addEventListener("scroll", pedir, { passive: true });
     window.addEventListener("resize", pedir);
@@ -72,7 +89,7 @@ export default function Carrossel3D({
       window.removeEventListener("resize", pedir);
       mq.removeEventListener("change", pedir);
     };
-  }, []);
+  }, [estante, inicial]);
 
   const irPara = (i: number) => {
     const el = trilho.current;
@@ -92,10 +109,20 @@ export default function Carrossel3D({
             "--cartao": `min(${larguraVw}vw, ${larguraMax}px)`,
           } as React.CSSProperties
         }
-        className={`carrossel -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-[calc(50vw-var(--cartao)/2)] py-8 md:-mx-8 lg:mx-0 lg:grid lg:gap-6 lg:overflow-visible lg:p-0 ${classeGrade}`}
+        className={`carrossel relative -mx-5 flex snap-x snap-mandatory ${estante ? "gap-0" : "gap-3"} overflow-x-auto px-[calc(50vw-var(--cartao)/2)] py-8 md:-mx-8 lg:mx-0 lg:gap-6 lg:overflow-visible lg:p-0 ${classeGrade}`}
       >
         {itens.map((filho, i) => (
-          <li key={i} className="flex w-[var(--cartao)] shrink-0 snap-center lg:w-auto">
+          <li
+            key={i}
+            className={`flex w-[var(--cartao)] shrink-0 snap-center ${classeItem}`}
+            // na estante, tocar num cartão do lado só o traz para o centro
+            onClickCapture={(ev) => {
+              if (!estante || i === ativo || !window.matchMedia("(max-width: 1023px)").matches) return;
+              ev.preventDefault();
+              ev.stopPropagation();
+              irPara(i);
+            }}
+          >
             <div data-giro className="flex w-full will-change-transform lg:will-change-auto">
               {filho}
             </div>

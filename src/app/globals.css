@@ -32,6 +32,8 @@ html {
 
 html {
   background: #ffffff;
+  /* a página nunca rola para os lados */
+  overflow-x: clip;
 }
 /* O fundo colorido fica numa camada fixa (ver Ambiente.tsx); o body é transparente */
 body {
@@ -318,10 +320,17 @@ p {
 /* Carrossel 3D: esconde a barra de rolagem horizontal */
 .carrossel {
   scrollbar-width: none;
+  /* no fim do carrossel, o gesto não "puxa" a página para o lado */
+  overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
 }
 .carrossel::-webkit-scrollbar {
   display: none;
+}
+
+/* Destino de um atalho recebe foco (leitor de tela), mas sem borda visível */
+[tabindex="-1"]:focus {
+  outline: none;
 }
 
 /* Acordeão */

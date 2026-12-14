@@ -259,7 +259,6 @@ export const perfis = {
 /* ---------------- EQUIPE ---------------- */
 export const equipe = {
   titulo: "Quem vai cuidar de você",
-  intro: "Uma equipe de profissionais com formações diferentes, que se encontram para pensar cada caso com cuidado.",
   pessoas: [
     {
       nome: "Scharlene Borges",
@@ -402,8 +401,6 @@ export const faq = {
 /* ---------------- CONTATO ---------------- */
 export const contato = {
   titulo: "Vamos conversar?",
-  texto:
-    "Mande uma mensagem do jeito que for mais fácil para você. A gente responde com calma e te ajuda a encontrar o atendimento certo.",
 };
 
 /* ---------------- WHATSAPP FLUTUANTE ---------------- */

@@ -87,10 +87,10 @@ export default function Duvidas() {
           scrollTrigger: { trigger: "[data-perguntas]", start: "top 80%", once: true },
         });
       });
-      // Celular/tablet: o carrossel entra deslizando
+      // Celular/tablet: o carrossel entra subindo
       mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
         gsap.from("[data-perguntas]", {
-          x: 120,
+          y: 50,
           autoAlpha: 0,
           duration: 1.1,
           ease: "power3.out",

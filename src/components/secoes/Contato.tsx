@@ -190,7 +190,6 @@ export default function Contato() {
           <h2 id="titulo-contato" className="mt-3 text-4xl font-black leading-tight sm:text-5xl">
             {contato.titulo}
           </h2>
-          <p className="mt-4 text-lg text-suave">{contato.texto}</p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Magnetico>
               <a
