@@ -68,11 +68,8 @@ export default function Hero() {
           )
           .from("[data-florescer]", { autoAlpha: 0, scale: 0.6, rotate: -8, duration: 1, ease: "back.out(2)" }, "-=0.2")
           .from("[data-entra]", { y: 24, autoAlpha: 0, duration: 0.9, stagger: 0.1 }, "-=0.8")
-          .from(
-            "[data-foto]",
-            { clipPath: "inset(100% 0% 0% 0% round 999px 999px 32px 32px)", duration: 1.6, ease: "expo.out" },
-            0.2,
-          )
+          // A foto já nasce visível (sem esperar o JavaScript); só um leve zoom de entrada
+          .from("[data-foto] img", { scale: 1.08, duration: 1.6, ease: "expo.out" }, 0)
           .from(
             "[data-camada]",
             { autoAlpha: 0, scale: 0.5, duration: 1.4, stagger: 0.08, ease: "back.out(1.4)" },
@@ -253,6 +250,7 @@ export default function Hero() {
                 alt={fotoHero.alt}
                 placeholder="blur"
                 preload
+                fetchPriority="high"
                 sizes="(max-width: 640px) 300px, 400px"
                 className="h-full w-full object-cover object-[60%_50%]"
               />

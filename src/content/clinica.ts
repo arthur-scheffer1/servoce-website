@@ -404,8 +404,6 @@ export const contato = {
   titulo: "Vamos conversar?",
   texto:
     "Mande uma mensagem do jeito que for mais fácil para você. A gente responde com calma e te ajuda a encontrar o atendimento certo.",
-  emergencia:
-    "ligue 188 (CVV, 24 horas e gratuito) ou 192 (SAMU). Este site e o WhatsApp da clínica não são canais de atendimento de crise.",
 };
 
 /* ---------------- WHATSAPP FLUTUANTE ---------------- */
