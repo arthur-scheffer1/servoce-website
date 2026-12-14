@@ -315,6 +315,15 @@ p {
   }
 }
 
+/* Carrossel 3D: esconde a barra de rolagem horizontal */
+.carrossel {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.carrossel::-webkit-scrollbar {
+  display: none;
+}
+
 /* Acordeão */
 details > summary {
   list-style: none;

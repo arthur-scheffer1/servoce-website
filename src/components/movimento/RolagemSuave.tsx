@@ -16,6 +16,12 @@ export function rolarPara(alvo: string) {
   } else {
     el.scrollIntoView({ behavior: prefereMenosMovimento() ? "auto" : "smooth" });
   }
+  // se o alvo está dentro de um carrossel, gira o carrossel até ele
+  const trilho = el.closest<HTMLElement>(".carrossel");
+  const item = el.closest("li");
+  if (trilho && item && trilho.scrollWidth > trilho.clientWidth) {
+    trilho.scrollTo({ left: item.offsetLeft + item.offsetWidth / 2 - trilho.clientWidth / 2, behavior: "smooth" });
+  }
   // move o foco para a seção (acessibilidade)
   el.setAttribute("tabindex", "-1");
   el.focus({ preventScroll: true });
