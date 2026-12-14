@@ -42,7 +42,10 @@ export default function RolagemSuave() {
     };
     document.addEventListener("click", onClick);
 
-    if (prefereMenosMovimento()) {
+    // Rolagem suave só faz sentido com mouse/trackpad. No toque (celular/tablet) a rolagem
+    // nativa já é suave e roda fora do JavaScript; o Lenis só manteria um laço a cada quadro.
+    const toque = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+    if (prefereMenosMovimento() || toque) {
       return () => document.removeEventListener("click", onClick);
     }
 

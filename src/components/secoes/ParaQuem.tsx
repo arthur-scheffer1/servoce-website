@@ -75,6 +75,9 @@ export default function ParaQuem() {
           ease: "power3.out",
           scrollTrigger: { trigger: "[data-faixa]", start: "top 65%", once: true },
         });
+      });
+      // Flor decorativa que acompanha a rolagem: só tablet/computador
+      mm.add(MQ.tablet, () => {
         gsap.to("[data-faixa-deco]", {
           y: -120,
           rotate: 25,

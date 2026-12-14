@@ -84,7 +84,7 @@ export default function Equipe() {
                           src={p.foto}
                           alt={`Retrato de ${p.nome}`}
                           placeholder="blur"
-                          sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 280px"
+                          sizes="(max-width: 1023px) min(66vw, 300px), 380px"
                           className="aspect-[4/5] w-full object-cover max-lg:aspect-square"
                           style={{ objectPosition: p.fotoPosicao ?? "50% 20%" }}
                         />

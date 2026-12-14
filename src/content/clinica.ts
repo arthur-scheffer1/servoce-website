@@ -112,7 +112,7 @@ export const seletor = {
       rotulo: "Para o casal",
       indicacao: ["sistemica"],
       texto:
-        "A terapia sistêmica de casal olha para a relação como um todo: a comunicação, os acordos e o que cada um traz da própria história.",
+        "A terapia de casal olha para a relação como um todo: a comunicação, os acordos e o que cada um traz da própria história.",
       mensagem: "Olá! Gostaríamos de saber mais sobre a terapia de casal na Ser Você.",
     },
     {
@@ -218,7 +218,7 @@ export const especialidades: {
   },
   {
     id: "sistemica",
-    nome: "Terapia sistêmica de casal e adultos",
+    nome: "Terapia de casal",
     resumo:
       "Um olhar para as relações: como a pessoa ou o casal se comunica, se organiza e lida com o que vem da própria história.",
     paraQuem: "Casais e adultos",

@@ -18,6 +18,7 @@ export default function Especialidades() {
       mm.add(MQ.desktop, () => {
         gsap.from("[data-card]", {
           y: 80,
+          clearProps: "transform",
           autoAlpha: 0,
           rotateX: -12,
           transformPerspective: 900,
@@ -178,7 +179,7 @@ export default function Especialidades() {
                   />
                   <div
                     className="flex items-start justify-between gap-4"
-                    style={{ transform: "translateZ(40px)" }}
+                    style={{ "--z": "40px" } as React.CSSProperties}
                   >
                     <div>
                       <span className="font-manuscrita text-2xl text-marca">
@@ -194,14 +195,14 @@ export default function Especialidades() {
                   </div>
                   <p
                     className="mt-4 text-[0.95rem] text-suave sm:text-base"
-                    style={{ transform: "translateZ(24px)" }}
+                    style={{ "--z": "24px" } as React.CSSProperties}
                   >
                     {e.resumo}
                   </p>
 
                   <dl
                     className="mt-5 space-y-4"
-                    style={{ transform: "translateZ(20px)" }}
+                    style={{ "--z": "20px" } as React.CSSProperties}
                   >
                     <div>
                       <dt className="text-sm font-extrabold uppercase tracking-[0.12em] text-suave">
@@ -235,7 +236,7 @@ export default function Especialidades() {
 
                   <div
                     className="mt-auto pt-6"
-                    style={{ transform: "translateZ(30px)" }}
+                    style={{ "--z": "30px" } as React.CSSProperties}
                   >
                     <a
                       href={whatsEspecialidade(e.id)}

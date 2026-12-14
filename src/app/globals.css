@@ -202,9 +202,9 @@ p {
   padding-bottom: 0.08em;
   margin-bottom: -0.08em;
 }
+/* sem will-change fixo: o GSAP promove a camada só durante a animação de entrada */
 .palavra > span {
   display: inline-block;
-  will-change: transform;
 }
 
 /* Pulso do WhatsApp */
@@ -311,9 +311,24 @@ p {
     inset 0 0 18px rgb(255 255 255 / 0.3),
     0 18px 40px -18px rgb(23 50 74 / 0.4);
 }
+/* no celular, um desfoque menor custa bem menos a cada quadro de rolagem */
+@media (max-width: 1023px) {
+  .vidro {
+    -webkit-backdrop-filter: blur(10px) saturate(160%);
+    backdrop-filter: blur(10px) saturate(160%);
+  }
+}
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .vidro {
     background: rgb(255 255 255 / 0.95);
+  }
+}
+
+/* Cartões de especialidade: profundidade 3D só no computador (onde existe o tilt do mouse).
+   No celular, cada camada 3D a mais pesa na rolagem sem mudar nada na tela. */
+@media (min-width: 1024px) {
+  [data-tilt] > [style*="--z"] {
+    transform: translateZ(var(--z));
   }
 }
 
@@ -326,6 +341,55 @@ p {
 }
 .carrossel::-webkit-scrollbar {
   display: none;
+}
+
+/*
+ * Giro 3D dos cartões ligado à rolagem do trilho, rodando no compositor (sem JavaScript por quadro).
+ * O intervalo vai de "um cartão à direita do centro" (0%) a "um cartão à esquerda" (100%);
+ * 50% = cartão no centro, de frente. Fora disso a animação fica presa nas pontas.
+ */
+@supports (animation-timeline: view()) {
+  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+    .carrossel > li {
+      view-timeline: --giro-item inline;
+    }
+    .carrossel > li > [data-giro] {
+      animation: giro-roda linear both;
+      animation-timeline: --giro-item;
+      animation-range: cover calc(50% - var(--cartao)) cover calc(50% + var(--cartao));
+    }
+    .carrossel[data-estante] > li > [data-giro] {
+      animation-name: giro-estante;
+    }
+  }
+}
+@keyframes giro-roda {
+  0% {
+    transform: perspective(1000px) rotateY(-38deg) translateZ(-90px) scale(0.94);
+    opacity: 0.65;
+  }
+  50% {
+    transform: perspective(1000px) rotateY(0deg) translateZ(0px) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(1000px) rotateY(38deg) translateZ(-90px) scale(0.94);
+    opacity: 0.65;
+  }
+}
+@keyframes giro-estante {
+  0% {
+    transform: perspective(900px) translateX(-22%) rotateY(-46deg) translateZ(-40px) scale(0.92);
+    opacity: 0.8;
+  }
+  50% {
+    transform: perspective(900px) translateX(0%) rotateY(0deg) translateZ(0px) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(900px) translateX(22%) rotateY(46deg) translateZ(-40px) scale(0.92);
+    opacity: 0.8;
+  }
 }
 
 /* Destino de um atalho recebe foco (leitor de tela), mas sem borda visível */

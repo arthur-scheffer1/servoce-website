@@ -77,6 +77,7 @@ export default function Duvidas() {
       mm.add(MQ.desktop, () => {
         gsap.from("[data-perguntas] li", {
           y: 60,
+          clearProps: "transform",
           rotateY: -35,
           rotateZ: -4,
           autoAlpha: 0,

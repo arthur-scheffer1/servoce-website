@@ -243,7 +243,7 @@ export function Rodape() {
           duration: 1.2,
           stagger: 0.06,
           ease: "expo.out",
-          force3D: true,
+          clearProps: "transform",
           scrollTrigger: { trigger: "[data-marca]", start: "top 95%", once: true },
         });
       });

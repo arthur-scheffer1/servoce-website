@@ -35,10 +35,12 @@ export default function Espaco() {
   const total = fotosEspaco.length;
 
   /** Posição de rolagem que alinha o slide `i` com o início do trilho */
+  const recuo = useRef<number | null>(null);
   const alvo = useCallback((i: number) => {
     const t = trilhoRef.current!;
     const slide = t.children[i] as HTMLElement;
-    const pad = parseFloat(getComputedStyle(t).paddingLeft) || 0;
+    recuo.current ??= parseFloat(getComputedStyle(t).paddingLeft) || 0;
+    const pad = recuo.current;
     return Math.min(slide.offsetLeft - pad, t.scrollWidth - t.clientWidth);
   }, []);
 
@@ -81,7 +83,10 @@ export default function Espaco() {
       });
     };
     t.addEventListener("scroll", onScroll, { passive: true });
+    const remedir = () => (recuo.current = null);
+    window.addEventListener("resize", remedir);
     return () => {
+      window.removeEventListener("resize", remedir);
       t.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(raf);
     };

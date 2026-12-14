@@ -75,8 +75,11 @@ export default function Hero() {
             { autoAlpha: 0, scale: 0.5, duration: 1.4, stagger: 0.08, ease: "back.out(1.4)" },
             0.6,
           );
+      });
 
-        // Parallax das camadas com a rolagem
+      // Parallax das camadas com a rolagem: só tablet/computador.
+      // No celular a rolagem fica 100% nativa (sem JavaScript a cada quadro).
+      mm.add(MQ.tablet, () => {
         gsap.utils.toArray<HTMLElement>("[data-camada]").forEach((c) => {
           const prof = parseFloat(c.dataset.camada!);
           gsap.to(c, {

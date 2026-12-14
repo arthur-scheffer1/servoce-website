@@ -36,6 +36,9 @@ export default function Sobre() {
           ease: "power3.out",
           scrollTrigger: { trigger: "[data-valores]", start: "top 85%", once: true },
         });
+      });
+      // Parallax da foto: só tablet/computador
+      mm.add(MQ.tablet, () => {
         gsap.to("[data-sobre-foto]", {
           yPercent: -8,
           ease: "none",

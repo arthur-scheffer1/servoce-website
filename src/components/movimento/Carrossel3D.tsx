@@ -4,8 +4,12 @@ import { Children, useEffect, useRef, useState } from "react";
 
 /**
  * Carrossel 3D de arrastar para o lado (celular e tablet).
- * A rolagem é a nativa do navegador (com encaixe), então nunca trava a página;
- * só o giro dos cartões é calculado a cada quadro, conforme a distância do centro.
+ *
+ * Desempenho: o giro dos cartões é uma animação CSS ligada à rolagem do trilho
+ * (scroll-driven animation, ver globals.css). Ela roda no compositor, fora do
+ * JavaScript, então acompanha o dedo sem atraso mesmo num celular ocupado.
+ * Em navegadores sem esse recurso, um cálculo leve em JavaScript faz o mesmo papel.
+ * O JavaScript só descobre qual cartão está no centro (bolinhas e ordem de sobreposição).
  * A partir de `lg` (computador) vira uma grade comum, sem efeito.
  */
 export default function Carrossel3D({
@@ -31,7 +35,7 @@ export default function Carrossel3D({
   larguraMax?: number;
 }) {
   const trilho = useRef<HTMLUListElement>(null);
-  const [ativo, setAtivo] = useState(0);
+  const [ativo, setAtivo] = useState(inicial);
   const itens = Children.toArray(children);
 
   useEffect(() => {
@@ -39,55 +43,69 @@ export default function Carrossel3D({
     if (!el) return;
     const mq = window.matchMedia("(max-width: 1023px)");
     const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const nativo = CSS.supports("animation-timeline: view()");
     let quadro = 0;
+
+    // Medidas guardadas: ler o layout a cada quadro custa caro
+    let passo = 1;
+    let centroPrimeiro = 0;
+    const medir = () => {
+      const a = el.children[0] as HTMLElement | undefined;
+      const b = el.children[1] as HTMLElement | undefined;
+      if (!a) return;
+      passo = b ? b.offsetLeft - a.offsetLeft : a.offsetWidth;
+      centroPrimeiro = a.offsetLeft + a.offsetWidth / 2;
+    };
 
     const atualizar = () => {
       quadro = 0;
-      const cartoes = Array.from(el.querySelectorAll<HTMLElement>("[data-giro]"));
-      if (!mq.matches) {
-        cartoes.forEach((c) => (c.style.transform = c.style.opacity = c.parentElement!.style.zIndex = ""));
-        return;
-      }
+      if (!mq.matches) return;
       const centro = el.scrollLeft + el.clientWidth / 2;
-      let maisPerto = 0;
-      let menor = Infinity;
-      cartoes.forEach((c, i) => {
-        const item = c.parentElement!;
-        const meio = item.offsetLeft + item.offsetWidth / 2;
-        const d = Math.max(-1.6, Math.min(1.6, (meio - centro) / item.offsetWidth));
-        if (Math.abs(d) < menor) {
-          menor = Math.abs(d);
-          maisPerto = i;
-        }
-        if (reduzir.matches) return;
+      const pos = (centro - centroPrimeiro) / passo; // posição "contínua" do cartão no centro
+      setAtivo(Math.max(0, Math.min(el.children.length - 1, Math.round(pos))));
+
+      // Plano B: navegadores sem animação ligada à rolagem
+      if (nativo || reduzir.matches) return;
+      Array.from(el.children).forEach((item, i) => {
+        const c = item.firstElementChild as HTMLElement;
+        const d = Math.max(-1.6, Math.min(1.6, i - pos));
         const a = Math.abs(d);
         if (estante) {
           const lado = Math.max(-1, Math.min(1, d));
           c.style.transform = `perspective(900px) translateX(${-d * 22}%) rotateY(${-lado * 46}deg) translateZ(${-a * 40}px) scale(${1 - a * 0.08})`;
           c.style.opacity = String(1 - Math.min(a, 1) * 0.2);
-          item.style.zIndex = String(100 - Math.round(a * 10));
-          return;
+        } else {
+          c.style.transform = `perspective(1000px) rotateY(${-d * 38}deg) translateZ(${-a * 90}px) scale(${1 - a * 0.06})`;
+          c.style.opacity = String(1 - Math.min(a, 1) * 0.35);
         }
-        c.style.transform = `perspective(1000px) rotateY(${-d * 38}deg) translateZ(${-a * 90}px) scale(${1 - a * 0.06})`;
-        c.style.opacity = String(1 - Math.min(a, 1) * 0.35);
       });
-      setAtivo(maisPerto);
     };
     const pedir = () => {
       if (!quadro) quadro = requestAnimationFrame(atualizar);
     };
+    const aoRedimensionar = () => {
+      medir();
+      if (!mq.matches) {
+        Array.from(el.children).forEach((item) => {
+          const c = item.firstElementChild as HTMLElement;
+          c.style.transform = c.style.opacity = "";
+        });
+      }
+      pedir();
+    };
 
+    medir();
     const primeiro = el.children[inicial] as HTMLElement | undefined;
     if (mq.matches && primeiro) el.scrollLeft = primeiro.offsetLeft + primeiro.offsetWidth / 2 - el.clientWidth / 2;
     atualizar();
     el.addEventListener("scroll", pedir, { passive: true });
-    window.addEventListener("resize", pedir);
-    mq.addEventListener("change", pedir);
+    window.addEventListener("resize", aoRedimensionar);
+    mq.addEventListener("change", aoRedimensionar);
     return () => {
       cancelAnimationFrame(quadro);
       el.removeEventListener("scroll", pedir);
-      window.removeEventListener("resize", pedir);
-      mq.removeEventListener("change", pedir);
+      window.removeEventListener("resize", aoRedimensionar);
+      mq.removeEventListener("change", aoRedimensionar);
     };
   }, [estante, inicial]);
 
@@ -104,17 +122,16 @@ export default function Carrossel3D({
         ref={trilho}
         aria-label={rotulo}
         tabIndex={0}
-        style={
-          {
-            "--cartao": `min(${larguraVw}vw, ${larguraMax}px)`,
-          } as React.CSSProperties
-        }
+        data-estante={estante ? "" : undefined}
+        style={{ "--cartao": `min(${larguraVw}vw, ${larguraMax}px)` } as React.CSSProperties}
         className={`carrossel relative -mx-5 flex snap-x snap-mandatory ${estante ? "gap-0" : "gap-3"} overflow-x-auto px-[calc(50vw-var(--cartao)/2)] py-8 md:-mx-8 lg:mx-0 lg:gap-6 lg:overflow-visible lg:p-0 ${classeGrade}`}
       >
         {itens.map((filho, i) => (
           <li
             key={i}
             className={`flex w-[var(--cartao)] shrink-0 snap-center ${classeItem}`}
+            // na estante, o cartão do centro fica por cima dos vizinhos (muda só quando troca o cartão do centro)
+            style={estante ? { zIndex: 50 - Math.abs(i - ativo) } : undefined}
             // na estante, tocar num cartão do lado só o traz para o centro
             onClickCapture={(ev) => {
               if (!estante || i === ativo || !window.matchMedia("(max-width: 1023px)").matches) return;
@@ -123,7 +140,7 @@ export default function Carrossel3D({
               irPara(i);
             }}
           >
-            <div data-giro className="flex w-full will-change-transform lg:will-change-auto">
+            <div data-giro className="flex w-full">
               {filho}
             </div>
           </li>
