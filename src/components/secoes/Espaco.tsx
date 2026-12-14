@@ -193,7 +193,7 @@ export default function Espaco() {
             type="button"
             onClick={() => setEscolha(!tocando)}
             aria-label={tocando ? "Pausar a passagem automática das fotos" : "Retomar a passagem automática das fotos"}
-            className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-marca-forte ring-1 ring-ceu transition-colors hover:bg-nevoa"
+            className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-botao ring-1 ring-ceu transition-colors hover:bg-nevoa"
           >
             {tocando ? (
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden>
@@ -269,7 +269,7 @@ export default function Espaco() {
               >
                 <span
                   className={`block h-1.5 rounded-full transition-all duration-500 ease-[var(--ease-suave)] ${
-                    i === atual ? "w-8 bg-marca-forte" : "w-3 bg-ceu group-hover:bg-marca"
+                    i === atual ? "w-8 bg-botao" : "w-3 bg-ceu group-hover:bg-marca"
                   }`}
                 />
               </button>
@@ -290,7 +290,7 @@ function BotaoSeta({ direcao, onClick }: { direcao: "anterior" | "proxima"; onCl
       type="button"
       onClick={onClick}
       aria-label={direcao === "anterior" ? "Foto anterior" : "Próxima foto"}
-      className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-marca-forte text-white shadow-[0_10px_24px_-10px_rgb(11_111_174_/_0.65)] transition-[background-color,transform] duration-300 hover:bg-marca-escura active:scale-95"
+      className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-botao text-white shadow-[0_10px_24px_-10px_rgb(45_172_249_/_0.65)] transition-[background-color,transform] duration-300 hover:bg-botao-hover active:scale-95"
     >
       <svg
         viewBox="0 0 24 24"

@@ -35,7 +35,7 @@ function CartaoVira({ numero, pergunta, resposta }: { numero: number; pergunta: 
           />
           <span className="font-manuscrita text-4xl leading-none text-marca">{String(numero).padStart(2, "0")}</span>
           <span className="mt-4 text-xl font-black leading-snug text-tinta sm:text-[1.35rem]">{pergunta}</span>
-          <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-extrabold text-marca-forte">
+          <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-extrabold text-botao">
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-nevoa transition-transform duration-500 group-hover:rotate-180">
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
                 <path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3" strokeLinecap="round" />

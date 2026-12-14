@@ -119,7 +119,7 @@ export default function Reconhece() {
                     aria-pressed={ativo}
                     onClick={() => escolher(o.id)}
                     className={`min-h-12 rounded-full px-2 text-[0.92rem] font-extrabold leading-tight transition-all duration-300 sm:text-base ${
-                      ativo ? "bg-marca-forte text-white shadow-md" : "text-marca-escura hover:bg-white"
+                      ativo ? "bg-botao text-white shadow-md" : "text-botao hover:bg-white"
                     }`}
                   >
                     {o.rotulo}
@@ -136,7 +136,7 @@ export default function Reconhece() {
                     <a
                       href={`#esp-${id}`}
                       className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-bold transition-colors ${
-                        i === 0 ? "bg-sol-claro text-tinta ring-1 ring-sol" : "bg-nevoa text-marca-escura hover:bg-ceu"
+                        i === 0 ? "bg-sol-claro text-tinta ring-1 ring-sol" : "bg-nevoa text-botao hover:bg-ceu"
                       }`}
                     >
                       {i === 0 && <Florzinha className="h-4 w-4" cor="var(--color-marca)" />}

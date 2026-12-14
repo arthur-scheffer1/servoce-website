@@ -131,7 +131,7 @@ export default function Header() {
                 aria-expanded={aberto}
                 aria-controls="menu-movel"
                 aria-label={aberto ? "Fechar menu" : "Abrir menu"}
-                className="relative inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/60 text-marca-forte ring-1 ring-white/80 lg:hidden"
+                className="relative inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/60 text-botao ring-1 ring-white/80 lg:hidden"
               >
                 <span className="sr-only">
                   {aberto ? "Fechar menu" : "Abrir menu"}

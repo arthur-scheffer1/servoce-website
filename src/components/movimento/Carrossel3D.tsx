@@ -154,7 +154,7 @@ export default function Carrossel3D({
           onClick={() => irPara(Math.max(0, ativo - 1))}
           disabled={ativo === 0}
           aria-label="Anterior"
-          className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-marca-forte ring-1 ring-ceu transition-opacity disabled:opacity-35"
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-botao ring-1 ring-ceu transition-opacity disabled:opacity-35"
         >
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
             <path d="m15 5-7 7 7 7" strokeLinecap="round" strokeLinejoin="round" />
@@ -172,7 +172,7 @@ export default function Carrossel3D({
             >
               <span
                 className={`block h-2 rounded-full transition-all duration-300 ${
-                  i === ativo ? "w-6 bg-marca-forte" : "w-2 bg-marca/30"
+                  i === ativo ? "w-6 bg-botao" : "w-2 bg-marca/30"
                 }`}
               />
             </button>
@@ -183,7 +183,7 @@ export default function Carrossel3D({
           onClick={() => irPara(Math.min(itens.length - 1, ativo + 1))}
           disabled={ativo === itens.length - 1}
           aria-label="Próximo"
-          className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-marca-forte ring-1 ring-ceu transition-opacity disabled:opacity-35"
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-botao ring-1 ring-ceu transition-opacity disabled:opacity-35"
         >
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
             <path d="m9 5 7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />

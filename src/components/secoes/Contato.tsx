@@ -89,7 +89,7 @@ function CartaoInfo() {
               href={clinica.mapaUrl}
               target="_blank"
               rel="noopener"
-              className="group mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-[0.95rem] font-extrabold text-marca-forte transition-transform hover:-translate-y-0.5"
+              className="group mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-[0.95rem] font-extrabold text-botao transition-transform hover:-translate-y-0.5"
             >
               Como chegar
               <IconeSeta className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
