@@ -90,7 +90,7 @@ export default function ParaQuem() {
   );
 
   return (
-    <section id="para-quem" ref={ref} data-fundo="#ffffff" aria-labelledby="titulo-perfis" className="py-10 sm:py-16">
+    <section id="para-quem" ref={ref} data-fundo="azul" aria-labelledby="titulo-perfis" className="py-10 sm:py-16">
       <div className="wrap">
         <div
           data-faixa

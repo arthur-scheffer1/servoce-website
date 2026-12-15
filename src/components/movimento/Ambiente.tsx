@@ -5,7 +5,8 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 /**
  * Barra de progresso de leitura + transição suave da cor de fundo.
- * Cada <section data-fundo="#hex"> define a cor do fundo quando está no centro da tela.
+ * Cada <section data-fundo="branco|azul"> define o tom do fundo quando está no centro da tela
+ * (data-fundo-celular, se houver, vale no celular).
  *
  * Desempenho: a cor muda numa camada fixa atrás do conteúdo (e não numa
  * variável CSS do <body>), assim o navegador não recalcula a página inteira.
@@ -22,6 +23,7 @@ export default function Ambiente() {
     });
 
     let corAtual = "";
+    const celular = window.matchMedia("(max-width: 767px)");
     const secoes = gsap.utils.toArray<HTMLElement>("[data-fundo]");
     secoes.forEach((s) => {
       ScrollTrigger.create({
@@ -29,10 +31,10 @@ export default function Ambiente() {
         start: "top 55%",
         end: "bottom 55%",
         onToggle: (self) => {
-          const cor = s.dataset.fundo!;
+          const cor = (celular.matches && s.dataset.fundoCelular) || s.dataset.fundo!;
           if (!self.isActive || cor === corAtual) return;
           corAtual = cor;
-          fundo.current!.style.backgroundColor = cor;
+          fundo.current!.dataset.tom = cor;
         },
       });
     });
@@ -71,7 +73,7 @@ export default function Ambiente() {
       <div
         ref={fundo}
         aria-hidden
-        className="pointer-events-none fixed inset-0 -z-10 bg-white transition-[background-color] duration-[900ms] ease-[var(--ease-suave)] [transform:translateZ(0)]"
+        className="fundo-pagina pointer-events-none fixed inset-0 -z-10 [transform:translateZ(0)]"
       />
       <div
         ref={barra}

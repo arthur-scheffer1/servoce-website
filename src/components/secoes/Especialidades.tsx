@@ -129,7 +129,7 @@ export default function Especialidades() {
     <section
       id="especialidades"
       ref={ref}
-      data-fundo="#ffffff"
+      data-fundo="branco"
       aria-labelledby="titulo-especialidades"
       className="secao"
     >

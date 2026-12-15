@@ -30,7 +30,7 @@ export default function Instagram() {
   );
 
   return (
-    <section id="conteudos" ref={ref} data-fundo="#ffffff" aria-labelledby="titulo-insta" className="secao hidden md:block">
+    <section id="conteudos" ref={ref} data-fundo="branco" aria-labelledby="titulo-insta" className="secao hidden md:block">
       <div className="wrap">
         <div className="grid items-end gap-6 md:grid-cols-[1fr_auto]">
           <div className="max-w-xl">

@@ -50,7 +50,7 @@ export default function Sobre() {
   );
 
   return (
-    <section id="sobre" ref={ref} data-fundo="#fbfaf6" aria-labelledby="titulo-sobre" className="secao">
+    <section id="sobre" ref={ref} data-fundo="branco" aria-labelledby="titulo-sobre" className="secao">
       <div className="wrap grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
           <div data-sobre-foto>

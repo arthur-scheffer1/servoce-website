@@ -6,6 +6,7 @@ import { fotosEspaco } from "@/content/fotos";
 import { espaco } from "@/content/clinica";
 import { gsap, useGSAP, MQ, prefereMenosMovimento } from "@/lib/gsap";
 import Desabrochar from "../movimento/Desabrochar";
+import { useRolagemLivre } from "../movimento/useRolagemLivre";
 import { Folha } from "../ilustracoes";
 
 const INTERVALO = 5000; // tempo de cada foto no modo automático
@@ -20,6 +21,7 @@ function assinarMovimento(aviso: () => void) {
 export default function Espaco() {
   const ref = useRef<HTMLElement>(null);
   const trilhoRef = useRef<HTMLUListElement>(null);
+  useRolagemLivre(trilhoRef);
   const [atual, setAtual] = useState(0);
   // Quem prefere menos movimento no sistema começa com o carrossel parado
   const reduzMovimento = useSyncExternalStore(assinarMovimento, prefereMenosMovimento, () => false);
@@ -169,7 +171,7 @@ export default function Espaco() {
     <section
       id="espaco"
       ref={ref}
-      data-fundo="#eef7fe"
+      data-fundo="azul"
       aria-labelledby="titulo-espaco"
       className="secao overflow-hidden"
     >

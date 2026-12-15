@@ -99,7 +99,7 @@ export default function ComoFunciona() {
     <section
       id="como-funciona"
       ref={ref}
-      data-fundo="#fbfaf6"
+      data-fundo="azul"
       aria-labelledby="titulo-como"
       className="relative flex min-h-[100svh] items-center overflow-hidden py-24 md:py-16"
     >
@@ -131,7 +131,7 @@ export default function ComoFunciona() {
               >
                 <span
                   data-no
-                  className="relative z-10 flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full bg-marca-forte shadow-[0_0_0_8px_var(--color-creme)] ring-2 ring-marca-forte"
+                  className="relative z-10 flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full bg-marca-forte shadow-[0_0_0_8px_var(--color-fundo-azul)] ring-2 ring-marca-forte"
                 >
                   <span data-num className="text-2xl font-black text-white">
                     {i + 1}

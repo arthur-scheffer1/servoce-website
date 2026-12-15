@@ -49,7 +49,7 @@ export default function Equipe() {
   );
 
   return (
-    <section id="equipe" ref={ref} data-fundo="#eef7fe" aria-labelledby="titulo-equipe" className="secao">
+    <section id="equipe" ref={ref} data-fundo="branco" aria-labelledby="titulo-equipe" className="secao">
       <div className="wrap">
         <div className="max-w-2xl">
           <div className="flex items-center gap-3">

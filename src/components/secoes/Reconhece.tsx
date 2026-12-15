@@ -52,7 +52,7 @@ export default function Reconhece() {
   };
 
   return (
-    <section id="reconhece" ref={ref} data-fundo="#eef7fe" aria-labelledby="titulo-reconhece" className="secao">
+    <section id="reconhece" ref={ref} data-fundo="azul" aria-labelledby="titulo-reconhece" className="secao">
       <div className="wrap grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
         <div>
           <div className="flex items-center gap-3">

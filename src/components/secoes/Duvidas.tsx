@@ -103,7 +103,7 @@ export default function Duvidas() {
   );
 
   return (
-    <section id="duvidas" ref={ref} data-fundo="#eef7fe" aria-labelledby="titulo-duvidas" className="secao">
+    <section id="duvidas" ref={ref} data-fundo="azul" data-fundo-celular="branco" aria-labelledby="titulo-duvidas" className="secao">
       <div className="wrap grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-14">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <div className="flex items-center gap-3">

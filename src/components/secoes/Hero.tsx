@@ -128,7 +128,7 @@ export default function Hero() {
     <section
       id="inicio"
       ref={ref}
-      data-fundo="#ffffff"
+      data-fundo="branco"
       aria-labelledby="titulo-hero"
       className="relative isolate overflow-hidden pt-[calc(var(--header-h)+2rem)] lg:flex lg:min-h-[100svh] lg:items-center lg:pt-[var(--header-h)]"
     >

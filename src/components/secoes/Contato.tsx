@@ -180,7 +180,7 @@ export default function Contato() {
   );
 
   return (
-    <section id="contato" ref={ref} data-fundo="#ffffff" aria-labelledby="titulo-contato" className="secao pb-16">
+    <section id="contato" ref={ref} data-fundo="branco" data-fundo-celular="azul" aria-labelledby="titulo-contato" className="secao pb-16">
       <div className="wrap">
         <div className="mx-auto max-w-2xl text-center">
           <div className="flex items-center justify-center gap-3">
