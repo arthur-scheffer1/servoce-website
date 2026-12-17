@@ -43,7 +43,7 @@ export default function ComoFunciona() {
               { scale: 0.4, backgroundColor: "#ffffff" },
               {
                 scale: 1,
-                backgroundColor: "#0b6fae",
+                backgroundColor: "#2dacf9",
                 duration: 0.4,
                 ease: "back.out(2)",
               },
@@ -51,7 +51,7 @@ export default function ComoFunciona() {
             )
             .fromTo(
               p.querySelector("[data-num]"),
-              { color: "#0b6fae" },
+              { color: "#2dacf9" },
               { color: "#ffffff", duration: 0.2 },
               t + 0.2,
             );

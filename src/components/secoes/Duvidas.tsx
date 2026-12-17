@@ -50,7 +50,7 @@ function CartaoVira({ numero, pergunta, resposta }: { numero: number; pergunta: 
         {/* Verso: a resposta */}
         <span
           aria-hidden={!virado}
-          className="relative flex min-h-[19rem] flex-col overflow-hidden rounded-[var(--radius-card)] bg-gradient-to-br from-marca-forte to-marca-escura p-6 text-white shadow-[0_24px_50px_-28px_rgb(11_111_174_/_0.9)] [backface-visibility:hidden] [grid-area:1/1] [transform:rotateY(180deg)] sm:p-7"
+          className="relative flex min-h-[19rem] flex-col overflow-hidden rounded-[var(--radius-card)] bg-gradient-to-br from-marca-forte to-marca-escura p-6 text-white shadow-[0_24px_50px_-28px_rgb(45_172_249_/_0.7)] [backface-visibility:hidden] [grid-area:1/1] [transform:rotateY(180deg)] sm:p-7"
         >
           <Florzinha aria-hidden className="absolute right-5 top-5 h-7 w-7" cor="var(--color-sol)" />
           <span className="pr-10 text-sm font-extrabold uppercase tracking-[0.12em] text-white/70">{pergunta}</span>

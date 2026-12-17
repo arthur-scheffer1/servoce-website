@@ -61,7 +61,7 @@ function CartaoInfo() {
   return (
     <div
       data-infos
-      className="relative isolate overflow-hidden rounded-[var(--radius-card)] bg-gradient-to-br from-marca-forte via-marca-forte to-marca-escura p-7 text-white shadow-[0_30px_60px_-30px_rgb(11_111_174_/_0.8)] sm:p-9"
+      className="relative isolate overflow-hidden rounded-[var(--radius-card)] bg-gradient-to-br from-marca-forte via-marca-forte to-marca-escura p-7 text-white shadow-[0_30px_60px_-30px_rgb(45_172_249_/_0.6)] sm:p-9"
     >
       <Flor aria-hidden className="pointer-events-none absolute -right-14 -top-14 -z-10 w-56 opacity-15" cor="#fff" />
       <div

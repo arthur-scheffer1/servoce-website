@@ -94,7 +94,7 @@ export default function ParaQuem() {
       <div className="wrap">
         <div
           data-faixa
-          className="relative isolate overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-marca-forte via-[#0d7cc2] to-marca-escura px-6 py-14 text-white sm:px-10 lg:px-14 lg:py-20"
+          className="relative isolate overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-marca-forte via-[#22a4f2] to-marca-escura px-6 py-14 text-white sm:px-10 lg:px-14 lg:py-20"
           style={{ clipPath: "inset(0% 0% 0% 0% round 40px)" }}
         >
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">

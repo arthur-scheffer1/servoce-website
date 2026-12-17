@@ -4,13 +4,13 @@
 @theme {
   /* design system Ser Você (ver :root para fontes, escala, espaços, raios e sombras) */
   --color-marca: #2dacf9; /* azul-céu: destaques e fundos suaves, nunca texto sobre o céu */
-  --color-marca-forte: #0a6aa8; /* links e destaques em texto: 5,3:1 sobre o fundo */
-  --color-marca-escura: #0b4f7a;
-  --color-botao: #0b78be; /* botões com texto branco: 4,7:1 (AA) */
-  --color-botao-hover: #0a6aa8;
+  --color-marca-forte: #2dacf9; /* links e destaques: o azul claro da logo */
+  --color-marca-escura: #1598ea; /* fim dos degradês, um passo abaixo do azul da logo */
+  --color-botao: #2dacf9; /* azul da logo nos botões */
+  --color-botao-hover: #1598ea;
   --color-fundo-azul: #eef6fd; /* fundo claro da página */
-  --color-tinta: #0b4f7a; /* texto: 8:1 sobre o fundo */
-  --color-suave: #3f6684; /* texto secundário: 5,6:1 */
+  --color-tinta: #17324a; /* texto principal */
+  --color-suave: #4a6275; /* texto secundário */
   --color-creme: #fbfaf6;
   --color-nevoa: #eef6fd;
   --color-ceu: #d9eefc;
@@ -68,10 +68,10 @@
   --raio-lg: 28px;
   --raio-pilula: 999px;
 
-  /* sombras, tingidas de azul-escuro */
-  --sombra-1: 0 6px 20px -10px rgb(11 79 122 / 0.35);
-  --sombra-2: 0 20px 50px -30px rgb(11 79 122 / 0.45);
-  --sombra-3: 0 30px 60px -30px rgb(11 79 122 / 0.5);
+  /* sombras, tingidas do azul da logo */
+  --sombra-1: 0 6px 20px -10px rgb(45 172 249 / 0.35);
+  --sombra-2: 0 20px 50px -30px rgb(45 172 249 / 0.4);
+  --sombra-3: 0 30px 60px -30px rgb(45 172 249 / 0.45);
 }
 
 html {
@@ -168,11 +168,11 @@ p {
 .btn-primario {
   background: var(--btn-a, var(--color-botao));
   color: var(--btn-a-texto, #fff);
-  box-shadow: 0 10px 24px -10px rgb(11 120 190 / 0.55);
+  box-shadow: 0 10px 24px -10px rgb(45 172 249 / 0.55);
 }
 .btn-primario:hover {
   background: var(--btn-a-hover, var(--color-botao-hover));
-  box-shadow: 0 16px 32px -12px rgb(11 120 190 / 0.6);
+  box-shadow: 0 16px 32px -12px rgb(45 172 249 / 0.6);
 }
 .btn-secundario {
   background: var(--btn-b, #fff);
