@@ -180,7 +180,7 @@ export default function Contato() {
   );
 
   return (
-    <section id="contato" ref={ref} data-fundo="branco" data-fundo-celular="azul" aria-labelledby="titulo-contato" className="secao pb-16">
+    <section id="contato" ref={ref} data-fundo="azul" data-fundo-celular="branco" aria-labelledby="titulo-contato" className="secao pb-16">
       <div className="wrap">
         <div className="mx-auto max-w-2xl text-center">
           <div className="flex items-center justify-center gap-3">
@@ -264,7 +264,7 @@ export function Rodape() {
             src="/brand/logo-white.png"
             alt="Ser Você – Clínica de Psicologia Integrada"
             width={900}
-            height={477}
+            height={505}
             className="h-auto w-56"
             loading="lazy"
           />

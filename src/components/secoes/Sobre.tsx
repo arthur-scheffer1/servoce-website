@@ -6,8 +6,7 @@ import { whatsLink } from "@/lib/whatsapp";
 import { gsap, useGSAP, MQ } from "@/lib/gsap";
 import Image from "next/image";
 import { fotoSobre } from "@/content/fotos";
-import Desabrochar from "../movimento/Desabrochar";
-import { Flor, Ramo, IconeValor, IconeWhatsApp } from "../ilustracoes";
+import { IconeValor, IconeWhatsApp } from "../ilustracoes";
 
 export default function Sobre() {
   const ref = useRef<HTMLElement>(null);
@@ -62,9 +61,6 @@ export default function Sobre() {
               className="aspect-[4/5] w-full rounded-[2rem] object-cover"
             />
           </div>
-          <Desabrochar className="absolute -bottom-8 -right-4 w-24 text-marca sm:w-28">
-            <Ramo className="w-full" />
-          </Desabrochar>
           <p className="absolute -left-2 bottom-10 rotate-[-4deg] rounded-2xl bg-white px-5 py-3 font-manuscrita text-3xl text-marca-forte shadow-[0_14px_30px_-16px_rgb(23_50_74_/_0.5)] sm:-left-6 sm:text-4xl">
             {sobre.fraseManuscrita}
           </p>
@@ -118,7 +114,6 @@ export default function Sobre() {
               <IconeWhatsApp className="h-5 w-5" />
               Tirar uma dúvida
             </a>
-            <Flor aria-hidden className="balanco hidden w-10 text-marca sm:block" />
           </div>
         </div>
       </div>

@@ -189,6 +189,33 @@ export function IlustraEspecialidade({ id, ...p }: P & { id: string }) {
           <path className="estado-botao" d="M98 96c0-10 0-18-2-26 M96 70c-5-2-7-7-6-12 5 1 8 5 6 12Z" />
         </g>
       )}
+      {id === "adolescentes" && (
+        <g {...s}>
+          {/* fone de ouvido + balão */}
+          <path d="M22 70V58a28 28 0 0 1 56 0v12" />
+          <rect x="16" y="66" width="14" height="22" rx="6" />
+          <rect x="70" y="66" width="14" height="22" rx="6" />
+          <path d="M70 30h28a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8h-8l-8 7v-7" />
+          <circle className="estado-flor" cx="84" cy="44" r="3.2" fill="var(--color-sol)" stroke="none" />
+          <path className="estado-botao" d="M80 44h10" />
+        </g>
+      )}
+      {id === "criancas" && (
+        <g {...s}>
+          {/* bloquinhos de brincar */}
+          <rect x="18" y="62" width="30" height="30" rx="5" />
+          <rect x="54" y="62" width="30" height="30" rx="5" />
+          <rect x="36" y="28" width="30" height="30" rx="5" />
+          <path d="M28 72l10 10M38 72L28 82M64 77h10M51 38v10M46 43h10" />
+          <g className="estado-flor" transform="translate(96 40)">
+            {[0, 72, 144, 216, 288].map((r) => (
+              <ellipse key={r} cx="0" cy="-7" rx="4.4" ry="6.5" transform={`rotate(${r})`} />
+            ))}
+            <circle r="3.2" fill="var(--color-sol)" stroke="none" />
+          </g>
+          <circle className="estado-botao" cx="96" cy="40" r="4" fill="var(--color-sol)" stroke="none" />
+        </g>
+      )}
       {id === "neuro" && (
         <g {...s}>
           {/* lupa + quebra-cabeça */}

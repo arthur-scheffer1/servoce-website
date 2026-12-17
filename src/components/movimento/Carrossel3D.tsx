@@ -1,7 +1,7 @@
 "use client";
 
 import { Children, useEffect, useRef, useState } from "react";
-import { useRolagemLivre } from "./useRolagemLivre";
+import { useArrasteHorizontal } from "./useArrasteHorizontal";
 
 /**
  * Carrossel 3D de arrastar para o lado (celular e tablet).
@@ -36,7 +36,13 @@ export default function Carrossel3D({
   larguraMax?: number;
 }) {
   const trilho = useRef<HTMLUListElement>(null);
-  useRolagemLivre(trilho);
+  useArrasteHorizontal(trilho, () => {
+    const el = trilho.current;
+    if (!el) return [];
+    return Array.from(el.children as HTMLCollectionOf<HTMLElement>).map(
+      (item) => item.offsetLeft + item.offsetWidth / 2 - el.clientWidth / 2,
+    );
+  });
   const [ativo, setAtivo] = useState(inicial);
   const itens = Children.toArray(children);
 

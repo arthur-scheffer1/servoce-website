@@ -6,7 +6,7 @@ import { fotosEspaco } from "@/content/fotos";
 import { espaco } from "@/content/clinica";
 import { gsap, useGSAP, MQ, prefereMenosMovimento } from "@/lib/gsap";
 import Desabrochar from "../movimento/Desabrochar";
-import { useRolagemLivre } from "../movimento/useRolagemLivre";
+import { useArrasteHorizontal } from "../movimento/useArrasteHorizontal";
 import { Folha } from "../ilustracoes";
 
 const INTERVALO = 5000; // tempo de cada foto no modo automático
@@ -21,7 +21,6 @@ function assinarMovimento(aviso: () => void) {
 export default function Espaco() {
   const ref = useRef<HTMLElement>(null);
   const trilhoRef = useRef<HTMLUListElement>(null);
-  useRolagemLivre(trilhoRef);
   const [atual, setAtual] = useState(0);
   // Quem prefere menos movimento no sistema começa com o carrossel parado
   const reduzMovimento = useSyncExternalStore(assinarMovimento, prefereMenosMovimento, () => false);
@@ -45,6 +44,11 @@ export default function Espaco() {
     const pad = recuo.current;
     return Math.min(slide.offsetLeft - pad, t.scrollWidth - t.clientWidth);
   }, []);
+
+  useArrasteHorizontal(trilhoRef, () => {
+    pausadoAte.current = Date.now() + PAUSA_APOS_INTERACAO;
+    return Array.from({ length: total }, (_, i) => alvo(i));
+  });
 
   const irPara = useCallback(
     (i: number, manual = true) => {
@@ -143,7 +147,7 @@ export default function Espaco() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add(MQ.movimento, () => {
+      mm.add(MQ.tablet, () => {
         gsap.from("[data-slide]", {
           x: 90,
           autoAlpha: 0,
@@ -241,11 +245,10 @@ export default function Espaco() {
               className="shrink-0 snap-start"
             >
               <figure className="group relative">
-                <div className="overflow-hidden rounded-[var(--radius-card)] shadow-[0_24px_50px_-34px_rgb(23_50_74_/_0.7)]">
+                <div className="overflow-hidden rounded-[var(--radius-card)] bg-ceu shadow-[0_24px_50px_-34px_rgb(23_50_74_/_0.7)]">
                   <Image
                     src={f.src}
                     alt={f.alt}
-                    placeholder="blur"
                     sizes="(max-width: 768px) 84vw, 720px"
                     className="h-[clamp(300px,58vh,540px)] w-auto max-w-[84vw] object-cover transition-transform duration-700 ease-[var(--ease-suave)] group-hover:scale-[1.03]"
                   />

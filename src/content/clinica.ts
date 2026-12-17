@@ -13,7 +13,7 @@
 import type { StaticImageData } from "next/image";
 import { fotosEquipe } from "./fotos";
 
-export type EspecialidadeId = "tcc" | "neuro" | "psicopedagogia" | "sistemica";
+export type EspecialidadeId = "tcc" | "adolescentes" | "criancas" | "neuro" | "psicopedagogia" | "sistemica";
 export type PerfilId = "mim" | "casal" | "filho";
 
 export const clinica = {
@@ -143,7 +143,7 @@ export const sobre = {
   /** Confirmar com a clínica: anos de experiência e número de salas */
   numeros: [
     { valor: 18, sufixo: "+", rotulo: "anos de experiência em psicologia na equipe" },
-    { valor: 4, sufixo: "", rotulo: "especialidades que conversam entre si" },
+    { valor: 6, sufixo: "", rotulo: "especialidades que conversam entre si" },
     { valor: 3, sufixo: "", rotulo: "salas, incluindo uma só para crianças" },
   ],
   valores: [
@@ -182,14 +182,38 @@ export const especialidades: {
 }[] = [
   {
     id: "tcc",
-    nome: "Psicoterapia (TCC) para adultos",
+    nome: "Psicoterapia para adultos",
     resumo:
-      "Terapia Cognitivo-Comportamental: um trabalho prático e colaborativo para entender pensamentos, emoções e comportamentos.",
+      "Um trabalho colaborativo para entender pensamentos, emoções e comportamentos, com diferentes abordagens: TCC, Gestalt e sistêmica.",
     paraQuem: "Adultos",
     quandoProcurar: [
       "Ansiedade, preocupação constante ou sensação de estar no limite",
       "Tristeza persistente ou desânimo",
       "Momentos de mudança, luto ou decisões difíceis",
+    ],
+  },
+  {
+    id: "adolescentes",
+    nome: "Psicoterapia para adolescentes",
+    resumo:
+      "Um espaço seguro para o adolescente falar do que sente, com escuta sem julgamento e acordos claros com a família.",
+    paraQuem: "Adolescentes",
+    quandoProcurar: [
+      "Ansiedade, irritação ou isolamento",
+      "Dificuldades na escola ou com os amigos",
+      "Conflitos em casa e as mudanças dessa fase",
+    ],
+  },
+  {
+    id: "criancas",
+    nome: "Psicoterapia para crianças",
+    resumo:
+      "Pelo brincar, a criança mostra o que ainda não consegue dizer em palavras. A família participa do processo.",
+    paraQuem: "Crianças",
+    quandoProcurar: [
+      "Mudanças de comportamento, birras ou medos",
+      "Dificuldade de lidar com as emoções",
+      "Separação, luto ou mudanças na família",
     ],
   },
   {

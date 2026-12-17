@@ -58,7 +58,7 @@ export default function WhatsFlutuante() {
   const mostrar = balao && !dispensado;
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex items-end gap-3 sm:bottom-6 sm:right-6">
+    <div className="fixed bottom-4 right-4 z-[95] flex items-end gap-3 sm:bottom-6 sm:right-6">
       <div
         className={`relative mb-2 max-w-[12.5rem] text-[0.9rem] sm:max-w-[15rem] sm:text-[0.95rem] origin-bottom-right rounded-2xl rounded-br-sm bg-white p-4 pr-10 font-bold text-tinta shadow-[0_20px_40px_-15px_rgb(23_50_74_/_0.45)] ring-1 ring-ceu transition-all duration-500 ease-[var(--ease-suave)] ${
           mostrar ? "visible scale-100 opacity-100" : "invisible scale-75 opacity-0"

@@ -1,15 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { menu, clinica } from "@/content/clinica";
 import { whatsLink } from "@/lib/whatsapp";
-import Magnetico from "./movimento/Magnetico";
 import { IconeWhatsApp, IconeInstagram, Florzinha } from "./ilustracoes";
 
 export default function Header() {
   const [aberto, setAberto] = useState(false);
   const [rolou, setRolou] = useState(false);
   const [ativo, setAtivo] = useState("");
+  // Aba deslizante: bordas esquerda/direita (px, medidas dentro da lista) e sentido do último movimento
+  const [aba, setAba] = useState({ l: 0, r: 0, dir: "dir", visivel: false, anima: false });
+  const lista = useRef<HTMLUListElement>(null);
+  const anterior = useRef("");
 
   useEffect(() => {
     const onScroll = () => {
@@ -44,6 +47,30 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
+    const ul = lista.current;
+    if (!ul) return;
+    const medir = () => {
+      const alvo = ativo ? ul.querySelector<HTMLElement>(`[data-id="${ativo}"]`) : null;
+      if (!alvo) {
+        setAba((a) => ({ ...a, visivel: false, anima: false }));
+        anterior.current = "";
+        return;
+      }
+      const l = alvo.offsetLeft;
+      const r = ul.offsetWidth - (l + alvo.offsetWidth);
+      const ids = menu.filter((m) => m.principal).map((m) => m.href.slice(1));
+      const foiParaDireita = ids.indexOf(ativo) >= ids.indexOf(anterior.current);
+      const veioDeOutra = anterior.current !== "" && anterior.current !== ativo;
+      setAba({ l, r, dir: foiParaDireita ? "dir" : "esq", visivel: true, anima: veioDeOutra });
+      anterior.current = ativo;
+    };
+    medir();
+    const ro = new ResizeObserver(medir);
+    ro.observe(ul);
+    return () => ro.disconnect();
+  }, [ativo]);
+
+  useEffect(() => {
     document.documentElement.style.overflow = aberto ? "hidden" : "";
     const esc = (e: KeyboardEvent) => e.key === "Escape" && setAberto(false);
     window.addEventListener("keydown", esc);
@@ -54,14 +81,14 @@ export default function Header() {
     <>
       <a
         href="#conteudo"
-        className="btn btn-primario fixed left-4 top-3 z-[80] -translate-y-24 focus:translate-y-0"
+        className="btn btn-primario !fixed left-4 top-3 z-[110] -translate-y-24 focus:translate-y-0"
       >
         Pular para o conteúdo
       </a>
-      <header className="fixed inset-x-0 top-0 z-50 pt-2.5">
-        <div className="wrap">
+      <header className="fixed inset-x-0 top-0 z-[100] pt-2.5">
+        <div className="flex justify-center px-4">
           <div
-            className={`vidro flex h-[calc(var(--header-h)-14px)] items-center justify-between gap-4 rounded-full pl-5 pr-2 transition-[background-color,box-shadow] duration-500 ${
+            className={`vidro flex h-11 w-full max-w-[17rem] items-center justify-between gap-2 rounded-full pl-3.5 pr-1 sm:max-w-[20rem] lg:w-auto lg:max-w-none lg:gap-2 transition-[background-color,box-shadow] duration-500 ${
               rolou || aberto ? "vidro-ativo" : ""
             }`}
           >
@@ -72,16 +99,31 @@ export default function Header() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/brand/logo-compacta-blue.png"
+                src="/brand/logo-compacta-white.png"
                 alt="Ser Você – Clínica de Psicologia Integrada"
                 width={520}
-                height={220}
-                className="h-10 w-auto md:h-12"
+                height={265}
+                className="h-7 w-auto"
               />
             </a>
 
             <nav aria-label="Principal" className="hidden lg:block">
-              <ul className="flex items-center gap-1">
+              <ul ref={lista} className="relative flex items-center gap-1">
+                {/* Aba deslizante: uma pílula do tamanho da lista, recortada por clip-path.
+                    As duas bordas andam com tempos diferentes, então ela "estica" ao trocar de item. */}
+                <span
+                  aria-hidden
+                  data-dir={aba.dir}
+                  data-anima={aba.anima ? "1" : "0"}
+                  className="aba-pilula pointer-events-none absolute inset-0"
+                  style={
+                    {
+                      "--aba-l": `${aba.l}px`,
+                      "--aba-r": `${aba.r}px`,
+                      opacity: aba.visivel ? 1 : 0,
+                    } as React.CSSProperties
+                  }
+                />
                 {menu
                   .filter((m) => m.principal)
                   .map((m) => {
@@ -90,20 +132,15 @@ export default function Header() {
                       <li key={m.href}>
                         <a
                           href={m.href}
+                          data-id={m.href.slice(1)}
                           aria-current={atual ? "location" : undefined}
-                          className={`relative inline-flex min-h-11 items-center rounded-full px-3.5 text-[0.95rem] font-bold transition-colors ${
+                          className={`relative inline-flex min-h-9 items-center rounded-full px-2.5 text-[0.85rem] font-bold transition-colors ${
                             atual
-                              ? "text-marca-forte"
-                              : "text-tinta/80 hover:text-marca-forte"
+                              ? "text-white"
+                              : "text-white/85 hover:text-white"
                           }`}
                         >
                           {m.rotulo}
-                          <span
-                            aria-hidden
-                            className={`absolute bottom-1.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-sol transition-transform duration-300 ${
-                              atual ? "scale-100" : "scale-0"
-                            }`}
-                          />
                         </a>
                       </li>
                     );
@@ -112,26 +149,13 @@ export default function Header() {
             </nav>
 
             <div className="flex items-center gap-2">
-              <div className="hidden sm:block">
-                <Magnetico>
-                  <a
-                    href={whatsLink()}
-                    target="_blank"
-                    rel="noopener"
-                    className="btn btn-primario !min-h-11 !px-5 text-[0.95rem]"
-                  >
-                    <IconeWhatsApp className="h-5 w-5" />
-                    Agendar conversa
-                  </a>
-                </Magnetico>
-              </div>
               <button
                 type="button"
                 onClick={() => setAberto((v) => !v)}
                 aria-expanded={aberto}
                 aria-controls="menu-movel"
                 aria-label={aberto ? "Fechar menu" : "Abrir menu"}
-                className="relative inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/60 text-botao ring-1 ring-white/80 lg:hidden"
+                className="relative inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/60 text-botao ring-1 ring-white/80 lg:hidden"
               >
                 <span className="sr-only">
                   {aberto ? "Fechar menu" : "Abrir menu"}
@@ -154,7 +178,7 @@ export default function Header() {
       <div
         id="menu-movel"
         hidden={!aberto}
-        className="fixed inset-0 z-40 overflow-y-auto bg-white pt-[var(--header-h)] lg:hidden"
+        className="fixed inset-0 z-[99] overflow-y-auto bg-white pt-[var(--header-h)] lg:hidden"
       >
         <Florzinha
           className="pointer-events-none absolute -right-6 bottom-24 w-32 text-nevoa"

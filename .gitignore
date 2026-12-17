@@ -46,3 +46,7 @@ shots/
 
 .vercel
 .env*
+
+# fonte do vídeo do hero (os frames ficam em public/frames)
+/assets
+/videos

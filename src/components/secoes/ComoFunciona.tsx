@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { comoFunciona } from "@/content/clinica";
 import { gsap, useGSAP, MQ } from "@/lib/gsap";
-import { Flor } from "../ilustracoes";
 
 /**
  * Tablet/desktop: seção pinada; os 3 passos acendem conforme a rolagem
@@ -149,9 +148,6 @@ export default function ComoFunciona() {
         </div>
 
         <div className="mt-14 flex flex-col items-center gap-4 text-center">
-          <div data-flor-final aria-hidden className="w-16 text-marca">
-            <Flor className="w-full" />
-          </div>
         </div>
       </div>
     </section>

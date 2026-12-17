@@ -7,7 +7,7 @@ import { gsap, useGSAP, MQ } from "@/lib/gsap";
 import { Ph } from "../Ph";
 import Desabrochar from "../movimento/Desabrochar";
 import Carrossel3D from "../movimento/Carrossel3D";
-import { Flor, Florzinha, Ramo, IconeWhatsApp } from "../ilustracoes";
+import { Flor, Florzinha, IconeWhatsApp } from "../ilustracoes";
 
 /** Cartão que vira ao toque: pergunta na frente, resposta no verso. */
 function CartaoVira({ numero, pergunta, resposta }: { numero: number; pergunta: string; resposta: string }) {
@@ -128,9 +128,6 @@ export default function Duvidas() {
             <IconeWhatsApp className="h-5 w-5" />
             Tirar uma dúvida
           </a>
-          <Desabrochar className="mt-10 hidden w-28 text-marca lg:block">
-            <Ramo className="w-full" />
-          </Desabrochar>
         </div>
 
         <div data-perguntas className="min-w-0">

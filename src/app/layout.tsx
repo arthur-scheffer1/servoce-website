@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Nunito, Parisienne } from "next/font/google";
+import { Fraunces, Nunito, Parisienne } from "next/font/google";
 import "./globals.css";
 import { clinica } from "@/content/clinica";
 
@@ -7,6 +7,13 @@ const nunito = Nunito({
   variable: "--font-nunito",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800", "900"],
+  display: "swap",
+});
+
+// Títulos: serifa variável (pesos de 100 a 900 num só arquivo)
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
   display: "swap",
 });
 
@@ -18,7 +25,7 @@ const parisienne = Parisienne({
 });
 
 const titulo = `${clinica.nomeCompleto} | Psicologia em ${clinica.cidade}`;
-const descricao = `Psicoterapia TCC para adultos, avaliação neuropsicológica (TDAH, TEA), psicopedagogia e terapia de casal em ${clinica.cidade}. Agende uma conversa pelo WhatsApp.`;
+const descricao = `Psicoterapia para adultos, avaliação neuropsicológica (TDAH, TEA), psicopedagogia e terapia de casal em ${clinica.cidade}. Agende uma conversa pelo WhatsApp.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(clinica.siteUrl),
@@ -59,7 +66,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${nunito.variable} ${parisienne.variable} antialiased`}>
+    <html lang="pt-BR" className={`${nunito.variable} ${fraunces.variable} ${parisienne.variable} antialiased`}>
       <body>{children}</body>
     </html>
   );

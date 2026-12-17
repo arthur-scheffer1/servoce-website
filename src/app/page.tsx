@@ -2,7 +2,6 @@ import Header from "@/components/Header";
 import WhatsFlutuante from "@/components/WhatsFlutuante";
 import RolagemSuave from "@/components/movimento/RolagemSuave";
 import Ambiente from "@/components/movimento/Ambiente";
-import BorboletaGuia from "@/components/movimento/BorboletaGuia";
 import Hero from "@/components/secoes/Hero";
 import Reconhece from "@/components/secoes/Reconhece";
 import Sobre from "@/components/secoes/Sobre";
@@ -13,6 +12,7 @@ import Equipe from "@/components/secoes/Equipe";
 import ComoFunciona from "@/components/secoes/ComoFunciona";
 import Instagram from "@/components/secoes/Instagram";
 import Duvidas from "@/components/secoes/Duvidas";
+import Agendar from "@/components/secoes/Agendar";
 import Contato, { Rodape } from "@/components/secoes/Contato";
 import { clinica, faq } from "@/content/clinica";
 
@@ -67,10 +67,10 @@ export default function Home() {
         <ComoFunciona />
         <Instagram />
         <Duvidas />
+        <Agendar />
         <Contato />
       </main>
       <Rodape />
-      <BorboletaGuia />
       <WhatsFlutuante />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>

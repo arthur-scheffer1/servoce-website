@@ -146,12 +146,12 @@ export default function Especialidades() {
             id="titulo-especialidades"
             className="mt-3 text-3xl font-black leading-tight sm:text-4xl lg:text-[2.75rem]"
           >
-            Quatro especialidades, um cuidado só
+            Seis especialidades, um cuidado só
           </h2>
         </div>
 
         <p className="mt-6 text-center text-sm font-bold text-suave lg:hidden">
-          Arraste para o lado para ver as 4 →
+          Arraste para o lado para ver as 6 →
         </p>
         <div data-cards className="mt-4 lg:mt-14">
           <Carrossel3D rotulo="Especialidades" estante inicial={1} larguraVw={66} larguraMax={320}>

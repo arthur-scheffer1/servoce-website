@@ -2,21 +2,23 @@
 
 /* ============ Identidade Ser Você ============ */
 @theme {
-  --color-marca: #2eaaf5; /* azul da logo: ilustrações, traços, destaques grandes */
-  --color-marca-forte: #0b6fae; /* textos e links (contraste AA com branco) */
-  --color-marca-escura: #0a5a8f;
-  --color-botao: #2dacf9; /* azul dos botões */
-  --color-botao-hover: #1598ea;
-  --color-fundo-azul: #c7e2f4; /* azul de fundo, mais apagado que o dos botões */
-  --color-tinta: #17324a; /* texto principal */
-  --color-suave: #4a6275; /* texto secundário */
+  /* design system Ser Você (ver :root para fontes, escala, espaços, raios e sombras) */
+  --color-marca: #2dacf9; /* azul-céu: destaques e fundos suaves, nunca texto sobre o céu */
+  --color-marca-forte: #0a6aa8; /* links e destaques em texto: 5,3:1 sobre o fundo */
+  --color-marca-escura: #0b4f7a;
+  --color-botao: #0b78be; /* botões com texto branco: 4,7:1 (AA) */
+  --color-botao-hover: #0a6aa8;
+  --color-fundo-azul: #eef6fd; /* fundo claro da página */
+  --color-tinta: #0b4f7a; /* texto: 8:1 sobre o fundo */
+  --color-suave: #3f6684; /* texto secundário: 5,6:1 */
   --color-creme: #fbfaf6;
-  --color-nevoa: #eef7fe; /* azul claríssimo */
+  --color-nevoa: #eef6fd;
   --color-ceu: #d9eefc;
-  --color-sol: #f5c542; /* amarelo do miolo das flores — com moderação */
+  --color-sol: #fdc721; /* amarelo: uso mínimo, pontinhos e detalhes */
   --color-sol-claro: #fdf3d3;
 
   --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  --font-titulo: var(--font-fraunces), Georgia, serif;
   --font-manuscrita: var(--font-parisienne), cursive;
 
   --radius-card: 1.75rem;
@@ -26,6 +28,50 @@
 :root {
   --bg-pagina: #ffffff;
   --header-h: 76px;
+
+  /* cores (nomes do design system) */
+  --cor-ceu: var(--color-marca);
+  --cor-branco: #ffffff;
+  --cor-sol: var(--color-sol);
+  --cor-fundo: var(--color-fundo-azul);
+  --cor-tinta: var(--color-tinta);
+  --cor-tinta-suave: var(--color-suave);
+  --cor-botao: var(--color-botao);
+  --cor-botao-hover: var(--color-botao-hover);
+
+  /* fontes */
+  --fonte-titulo: var(--font-titulo);
+  --fonte-texto: var(--font-sans);
+
+  /* escala tipográfica */
+  --t-display: clamp(2.5rem, 1.6rem + 3.6vw, 4rem);
+  --t-h2: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  --t-h3: 1.375rem;
+  --t-lead: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --t-corpo: 1.0625rem;
+  --t-pequeno: 0.9375rem;
+
+  /* espaços: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.5rem;
+  --esp-6: 2rem;
+  --esp-7: 3rem;
+  --esp-8: 4rem;
+  --esp-9: 6rem;
+
+  /* raios */
+  --raio-sm: 12px;
+  --raio-md: 20px;
+  --raio-lg: 28px;
+  --raio-pilula: 999px;
+
+  /* sombras, tingidas de azul-escuro */
+  --sombra-1: 0 6px 20px -10px rgb(11 79 122 / 0.35);
+  --sombra-2: 0 20px 50px -30px rgb(11 79 122 / 0.45);
+  --sombra-3: 0 30px 60px -30px rgb(11 79 122 / 0.5);
 }
 
 html {
@@ -76,6 +122,9 @@ h2,
 h3 {
   text-wrap: balance;
   letter-spacing: -0.015em;
+  /* títulos na serifa do design system; o peso fica fixo em 600 em todo o site */
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
 }
 p {
   text-wrap: pretty;
@@ -119,11 +168,11 @@ p {
 .btn-primario {
   background: var(--btn-a, var(--color-botao));
   color: var(--btn-a-texto, #fff);
-  box-shadow: 0 10px 24px -10px rgb(45 172 249 / 0.65);
+  box-shadow: 0 10px 24px -10px rgb(11 120 190 / 0.55);
 }
 .btn-primario:hover {
   background: var(--btn-a-hover, var(--color-botao-hover));
-  box-shadow: 0 16px 32px -12px rgb(45 172 249 / 0.7);
+  box-shadow: 0 16px 32px -12px rgb(11 120 190 / 0.6);
 }
 .btn-secundario {
   background: var(--btn-b, #fff);
@@ -179,9 +228,7 @@ p {
 
 /* Camada fixa do fundo da página (ver Ambiente.tsx): cor + padrão de florzinhas */
 .fundo-pagina {
-  background-color: #fff;
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'><defs><path id='p' d='M0 -6C-9 -14-9 -30 0 -36C9 -30 9 -14 0 -6Z'/><g id='f'><use href='%23p'/><use href='%23p' transform='rotate(72)'/><use href='%23p' transform='rotate(144)'/><use href='%23p' transform='rotate(216)'/><use href='%23p' transform='rotate(288)'/></g></defs><g fill='none' stroke='%232dacf9' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' opacity='.17'><use href='%23f' transform='translate(62 72) rotate(12) scale(.62)'/><use href='%23f' transform='translate(196 194) rotate(-22) scale(.44)'/><path d='M104 34q20-18 42-6M18 142q16 12 32-4M150 118q12 10 26 2'/></g><g fill='%232dacf9' opacity='.17'><use href='%23f' transform='translate(204 56) rotate(30) scale(.26)'/><use href='%23f' transform='translate(46 216) rotate(-8) scale(.2)'/><circle cx='130' cy='138' r='3'/><circle cx='112' cy='232' r='2.2'/><circle cx='238' cy='122' r='2.6'/><circle cx='14' cy='26' r='2.2'/></g></svg>");
-  background-size: 260px 260px;
+  background-color: var(--color-fundo-azul);
   transition: background-color 0.9s var(--ease-suave);
 }
 .fundo-pagina[data-tom="azul"] {
@@ -338,12 +385,16 @@ p {
 .vidro {
   position: relative;
   isolation: isolate;
-  background: linear-gradient(135deg, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.22));
+  /* barra no azul dos botões; o botão principal dentro dela fica branco */
+  --btn-a: #fff;
+  --btn-a-texto: var(--color-botao);
+  --btn-a-hover: var(--color-nevoa);
+  background: linear-gradient(135deg, rgb(45 172 249 / 0.62), rgb(45 172 249 / 0.4));
   -webkit-backdrop-filter: blur(18px) saturate(180%);
   backdrop-filter: blur(18px) saturate(180%);
-  border: 1px solid rgb(255 255 255 / 0.65);
+  border: 1px solid rgb(255 255 255 / 0.55);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 1px 0 rgb(255 255 255 / 0.85),
     inset 0 -1px 1px rgb(255 255 255 / 0.35),
     inset 0 0 18px rgb(255 255 255 / 0.25),
     0 10px 30px -14px rgb(23 50 74 / 0.3);
@@ -355,14 +406,14 @@ p {
   inset: 1px;
   z-index: -1;
   border-radius: inherit;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.55), transparent 55%);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.5), transparent 60%);
   opacity: 0.6;
   pointer-events: none;
 }
 .vidro-ativo {
-  background: linear-gradient(135deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.45));
+  background: linear-gradient(135deg, rgb(45 172 249 / 0.74), rgb(45 172 249 / 0.52));
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 1px 0 rgb(255 255 255 / 0.85),
     inset 0 -1px 1px rgb(255 255 255 / 0.4),
     inset 0 0 18px rgb(255 255 255 / 0.3),
     0 18px 40px -18px rgb(23 50 74 / 0.4);
@@ -468,5 +519,68 @@ details > summary::-webkit-details-marker {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+/* Navbar: aba deslizante que estica entre os itens (as duas bordas andam em tempos diferentes) */
+@property --aba-l {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --aba-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+.aba-pilula {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.38), rgb(255 255 255 / 0.22));
+  clip-path: inset(0 var(--aba-r) 0 var(--aba-l) round 999px);
+  transition: opacity 0.3s ease;
+}
+.aba-pilula[data-anima="1"][data-dir="dir"] {
+  transition:
+    --aba-r 0.34s cubic-bezier(0.2, 0.9, 0.3, 1),
+    --aba-l 0.55s 0.07s cubic-bezier(0.2, 0.9, 0.3, 1),
+    opacity 0.3s ease;
+}
+.aba-pilula[data-anima="1"][data-dir="esq"] {
+  transition:
+    --aba-l 0.34s cubic-bezier(0.2, 0.9, 0.3, 1),
+    --aba-r 0.55s 0.07s cubic-bezier(0.2, 0.9, 0.3, 1),
+    opacity 0.3s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .aba-pilula,
+  .aba-pilula[data-anima="1"] {
+    transition: opacity 0.2s ease;
+  }
+}
+
+/* Mini chat de agendamento */
+.chat-bolha {
+  animation: chat-entra 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes chat-entra {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.chat-opcao {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.chat-opcao:hover {
+  background-color: var(--cor-botao);
+  color: #fff;
+}
+.chat-opcao:focus-visible,
+.chat-campo:focus-visible {
+  outline: 3px solid var(--color-marca);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-bolha {
+    animation: none;
   }
 }
